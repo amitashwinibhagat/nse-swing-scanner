@@ -6,6 +6,7 @@ import {
   formatScanTimestamp,
   joinLabels,
   normalizeScan,
+  regimeHeadwind,
   sourceHealthOf,
   topBandClaim,
   topBandEvidence,
@@ -169,4 +170,39 @@ test("unverifiedGateLabels names gates that were skipped, not checked", () => {
   // A payload from before the field existed must not blow up.
   assert.deepEqual(unverifiedGateLabels({}), []);
   assert.deepEqual(unverifiedGateLabels(null), []);
+});
+
+test("regimeHeadwind flags risk_off when T+10 CI is negative", () => {
+  const perf = {
+    by_regime: {
+      "T+5": { risk_off: { n: 200, mean: -0.53, ci95: { low: -0.7, high: -0.38 } } },
+      "T+10": { risk_off: { n: 200, mean: -1.75, ci95: { low: -1.99, high: -1.52 } } },
+      "T+20": { risk_off: { n: 150, mean: -3.33, ci95: { low: -3.73, high: -2.94 } } },
+    },
+  };
+  const hw = regimeHeadwind(perf, "risk_off");
+  assert.equal(hw.active, true);
+  assert.equal(hw.t10Mean, -1.75);
+  assert.equal(regimeHeadwind(perf, "neutral"), null);
+  assert.equal(regimeHeadwind(perf, "risk_on"), null);
+});
+
+test("topBandEvidence and topBandClaim include regime context when supplied", () => {
+  const perf = {
+    windows: {
+      "T+5": {
+        buckets: { "74+": { n: 520, mean: -0.39, ci95: { low: -0.78, high: 0.0 } } },
+        by_regime_buckets: {
+          "74+": {
+            neutral: { n: 55, mean: 2.05, ci95: { low: 0.79, high: 3.5 } },
+            risk_off: { n: 465, mean: -0.68, ci95: { low: -1.09, high: -0.29 } },
+          },
+        },
+      },
+    },
+  };
+  const ev = topBandEvidence(perf, { regime: "neutral" });
+  assert.equal(ev.regimeCell.established, true);
+  assert.match(topBandClaim(perf, null, "neutral"), /in neutral: \+2\.05% \(n=55\)/);
+  assert.match(topBandClaim(perf, null, "risk_off"), /in risk-off: -0\.68% \(n=465\)/);
 });

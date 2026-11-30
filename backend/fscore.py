@@ -130,6 +130,35 @@ def _compute_fscore_impl(yf_ticker: str) -> dict:
     revenue_1 = _safe_get(fin, ["Total Revenue"], y1)
     gross_profit_0 = _safe_get(fin, ["Gross Profit"], y0)
     gross_profit_1 = _safe_get(fin, ["Gross Profit"], y1)
+    operating_income_0 = _safe_get(fin, ["Operating Income", "EBIT"], y0)
+    equity_0 = _safe_get(
+        bs,
+        ["Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"],
+        y0,
+    )
+    total_debt_0 = _safe_get(
+        bs,
+        ["Total Debt", "Long Term Debt", "Long Term Debt And Capital Lease Obligation"],
+        y0,
+    )
+
+    roe = None
+    if pd.notna(equity_0):
+        if equity_0 <= 0:
+            roe = 0.0
+        elif pd.notna(net_income_0):
+            roe = round(float(net_income_0 / equity_0), 4)
+
+    opm = None
+    if pd.notna(operating_income_0) and pd.notna(revenue_0) and revenue_0 > 0:
+        opm = round(float(operating_income_0 / revenue_0), 4)
+
+    de_ratio = None
+    if pd.notna(equity_0):
+        if equity_0 <= 0:
+            de_ratio = 2.0
+        elif pd.notna(total_debt_0):
+            de_ratio = round(max(0.0, float(total_debt_0 / equity_0)), 4)
 
     roa_0 = net_income_0 / total_assets_0 if total_assets_0 else np.nan
     roa_1 = net_income_1 / total_assets_1 if total_assets_1 else np.nan
@@ -175,6 +204,9 @@ def _compute_fscore_impl(yf_ticker: str) -> dict:
         "f_score": f_score,
         "f_score_components_available": n_components_scored,
         "f_score_detail": tests,
+        "roe": roe,
+        "opm": opm,
+        "de_ratio": de_ratio,
         "latest_fy": str(y0.date()) if hasattr(y0, "date") else str(y0),
         "error": None,
     }
@@ -183,7 +215,7 @@ def _compute_fscore_impl(yf_ticker: str) -> dict:
 def compute_fscore(yf_ticker: str) -> dict:
     """Self-computed Piotroski F-Score. Cached on disk for YF_FUNDAMENTAL_CACHE_TTL_SECONDS (24 h)."""
     return cached_call(
-        f"fscore:{yf_ticker}",
+        f"fscore:{yf_ticker}:v2",
         YF_FUNDAMENTAL_CACHE_TTL_SECONDS,
         _compute_fscore_impl,
         yf_ticker,

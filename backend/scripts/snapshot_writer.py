@@ -46,6 +46,8 @@ SNAPSHOT_STOCK_FIELDS = (
     "yf_ticker",
     "gate_pass",
     "swing_score",
+    "base_score",
+    "relative_strength_penalty",
     "current_price",
     "entry_zone_low",
     "entry_zone_high",

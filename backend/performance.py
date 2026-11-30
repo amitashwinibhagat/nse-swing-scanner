@@ -302,45 +302,59 @@ def _empty_bucket_map() -> Dict[str, List[float]]:
     return {b: [] for b in BUCKET_ORDER}
 
 
-def relative_strength_penalty_from_factor(market_correction_factor) -> float:
+def _is_additive_score_version(score_version: Optional[str]) -> bool:
+    """True for SCORE_VERSION >= weights-2026-11-v2 (additive RS penalty)."""
+    if not isinstance(score_version, str):
+        return False
+    return score_version >= "weights-2026-11-v2" and score_version.startswith("weights-")
+
+
+def relative_strength_penalty_from_factor(
+    market_correction_factor,
+    *,
+    base_score: Optional[float] = None,
+    score_version: Optional[str] = None,
+) -> float:
     """
     Recover the additive penalty from a stored `market_correction_factor`.
 
     Rows written before weights-2026-11-v2 stored the factor as a MULTIPLIER
-    (0.70 / 0.85 / 1.00 / 1.05); rows written after store it as the equivalent
-    multiplier (1 - penalty/base). Both encode the same three states, so the
-    bucket is recoverable either way without the original price series.
+    (0.70 / 0.85 / 1.00 / 1.05). Rows written in weights-2026-11-v2+ store it
+    as the equivalent multiplier `1 - penalty/base`, where `1 - 15/base > 0.70`
+    whenever `base > 50`! When `score_version` is additive-era and `base_score`
+    is known, recover `implied = base_score * (1 - factor)` and snap to the
+    nearest valid penalty {0, MILD, HARD}.
     """
     if not isinstance(market_correction_factor, (int, float)):
         return 0.0
     factor = float(market_correction_factor)
+    if factor >= 1.0:
+        return 0.0
+    if _is_additive_score_version(score_version) and isinstance(base_score, (int, float)) and base_score > 0:
+        implied = float(base_score) * (1.0 - factor)
+        candidates = (0.0, float(RELATIVE_STRENGTH_MILD_PENALTY), float(RELATIVE_STRENGTH_HARD_PENALTY))
+        return min(candidates, key=lambda p: abs(p - implied))
     if factor <= 0.70:
         return RELATIVE_STRENGTH_HARD_PENALTY
-    if factor < 1.0:
-        return RELATIVE_STRENGTH_MILD_PENALTY
-    return 0.0
+    return RELATIVE_STRENGTH_MILD_PENALTY
 
 
 def score_under_current_scheme(
     sub_scores: Optional[dict],
     market_correction_factor=None,
     fallback_score=None,
+    *,
+    relative_strength_penalty=None,
+    score_version: Optional[str] = None,
 ) -> Optional[float]:
     """
     Re-score a stored row under the CURRENT weights, so the band series is on
     one scale regardless of when the snapshot was taken.
 
-    Why this is necessary: snapshots persist the `swing_score` that was
-    published at scan time. When the score changes (weights, a retired
-    component, an additive penalty) those stored numbers are on the OLD scale,
-    and bucketing them with the new cuts silently relabels history. After
-    weights-2026-11-v2, re-bucketing 2026-10-26's passing cohort pushed 54 of
-    100 names into "<53" — not because they were weak, but because the numbers
-    were seven points adrift.
-
-    Re-scoring from `sub_scores` makes every band comparison apples-to-apples
-    and is the reason the tracker stores the raw components at all. Falls back
-    to the stored score when components are absent.
+    Uses `relative_strength_penalty` directly when present; otherwise recovers
+    it from `market_correction_factor` (handling both legacy multiplicative
+    rows and additive-era equivalent multipliers). Falls back to the stored
+    score when components are absent.
     """
     if not isinstance(sub_scores, dict) or not sub_scores:
         return fallback_score if isinstance(fallback_score, (int, float)) else None
@@ -354,7 +368,14 @@ def score_under_current_scheme(
     if denominator <= 0:
         return fallback_score if isinstance(fallback_score, (int, float)) else None
     base = 100.0 * numerator / denominator
-    penalty = relative_strength_penalty_from_factor(market_correction_factor)
+    if isinstance(relative_strength_penalty, (int, float)):
+        penalty = float(relative_strength_penalty)
+    else:
+        penalty = relative_strength_penalty_from_factor(
+            market_correction_factor,
+            base_score=base,
+            score_version=score_version,
+        )
     return round(max(0.0, base - penalty), 1)
 
 
@@ -427,6 +448,8 @@ def build_performance_payload(
                 s.get("sub_scores"),
                 s.get("market_correction_factor"),
                 fallback_score=s.get("swing_score"),
+                relative_strength_penalty=s.get("relative_strength_penalty"),
+                score_version=s.get("score_version"),
             )
             bucket = score_bucket(scored)
             confirmation = s.get("confirmation_state") or "unknown"
@@ -442,6 +465,7 @@ def build_performance_payload(
                 "bucket": bucket,
                 "regime": scan_regime,
                 "confirmation": confirmation,
+                "relative_strength_penalty": s.get("relative_strength_penalty"),
                 "market_correction_factor": s.get("market_correction_factor"),
                 "market_index_pct_from_ema200": s.get("market_index_pct_from_ema200"),
                 # 1.5.0 feedback loop: raw component scores + the weights

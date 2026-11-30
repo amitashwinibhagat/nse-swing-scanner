@@ -21,6 +21,7 @@ import {
   formatScanTimestamp,
   joinLabels,
   normalizeScan,
+  regimeHeadwind,
   sourceHealthOf,
   topBandClaim,
 } from "./utils/scanData.js";
@@ -627,6 +628,7 @@ export default function App() {
 
   const stale = computeStale(data.generated_at, scanStatus);
   const health = sourceHealthOf(data, scanStatus);
+  const headwind = regimeHeadwind(performance, regimeKey);
 
   const relativeAge = fmtRelativeAge(data.generated_at);
   const driftNote = fmtDrift(scanStatus);
@@ -653,7 +655,7 @@ export default function App() {
             <Kpi
               label="Top picks"
               value={shortlist.counts.topPicks}
-              delta={`score ${TOP_PICK_MIN_SCORE}+ · ${topBandClaim(performance, performanceError)}`}
+              delta={`score ${TOP_PICK_MIN_SCORE}+ · ${topBandClaim(performance, performanceError, regimeKey)}`}
               accent={shortlist.counts.topPicks > 0 ? "success" : "warning"}
             />
             {regime && (
@@ -857,6 +859,18 @@ export default function App() {
         onRemove={journal.remove}
         onUpdate={journal.update}
       />
+
+      {headwind && (
+        <div className="stale-banner" role="status">
+          <strong>Risk-off regime headwind.</strong> Nifty is &gt;2% below its
+          200-day EMA. Across {headwind.n} tracked risk-off suggestions, average
+          excess vs Nifty was{" "}
+          {headwind.t5Mean != null ? `${headwind.t5Mean.toFixed(2)}% at T+5` : "negative"}
+          {headwind.t10Mean != null ? `, ${headwind.t10Mean.toFixed(2)}% at T+10` : ""}
+          {headwind.t20Mean != null ? `, ${headwind.t20Mean.toFixed(2)}% at T+20` : ""}
+          . Be selective and size smaller until Nifty reclaims its 200-EMA.
+        </div>
+      )}
 
       <details className="more-panel">
         <summary>What changed since the last scan</summary>

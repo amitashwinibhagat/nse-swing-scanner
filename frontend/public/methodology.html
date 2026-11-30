@@ -602,14 +602,22 @@
           </thead>
           <tbody>
             <tr><td>Valuation compression</td><td>trailing P/E vs 5-year average P/E</td><td>4/17 ≈ 0.235</td></tr>
-            <tr><td>Oversold positioning</td><td>RSI(14)</td><td>3/17 ≈ 0.176</td></tr>
+            <tr><td>Oversold positioning</td><td>RSI(14) inside [25, 40] (peaks at 27–33)</td><td>3/17 ≈ 0.176</td></tr>
             <tr><td>Drawdown sweetspot</td><td>% off 52-week high</td><td>2/17 ≈ 0.118</td></tr>
-            <tr><td>Volume capitulation</td><td>peak down-day volume / 30-day average</td><td>2/17 ≈ 0.118</td></tr>
-            <tr><td>Quality composite</td><td>F-Score</td><td>4/17 ≈ 0.235</td></tr>
+            <tr><td>Volume capitulation</td><td>peak down-day volume (incl. gap-downs) / 30-day average</td><td>2/17 ≈ 0.118</td></tr>
+            <tr><td>Quality composite</td><td>ROE, OPM, F-Score, D/E</td><td>4/17 ≈ 0.235</td></tr>
             <tr><td>Conviction holding</td><td>Promoter + FII + DII</td><td>2/17 ≈ 0.118</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="muted">
+        In <code>weights-2026-11-v3</code>, <strong>quality composite</strong>
+        was activated with all four inputs (ROE, operating margin, F-Score, and
+        debt-to-equity), <strong>oversold positioning</strong> was realigned to
+        the <code>[25, 40]</code> gate window (peaking at 27–33 rather than
+        32–38), and <strong>volume capitulation</strong> was updated to include
+        gap-down sessions (<code>Close &lt; prev_Close</code>).
+      </p>
       <p class="muted">
         A seventh component, <strong>support proximity</strong> (200EMA
         distance, weight 0.15), was retired in

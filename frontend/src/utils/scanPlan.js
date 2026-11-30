@@ -337,12 +337,23 @@ const WEAK_BAND_LABEL = "64-70";
 const WEAK_BAND_MIN = 64;
 const WEAK_BAND_MAX = 70;
 
-export function scoreBandChip(score, performance) {
+export function scoreBandChip(score, performance, regime = null) {
   if (!num(score)) return null;
   const evidence = (window) => performance?.windows?.[window]?.buckets;
   // Band labels come from the tracker payload, not literals: they were
   // recalibrated in pass_v4 (63+ -> 74+) when the score scale changed.
   if (score >= TOP_BAND_MIN) {
+    if (regime === "risk_off") {
+      const regCell = performance?.windows?.["T+5"]?.by_regime_buckets?.[TOP_BAND_LABEL]?.risk_off;
+      if (regCell && regCell.n >= 20 && regCell.ci95 && regCell.ci95.high < 0) {
+        return {
+          label: "Risk-off headwind",
+          tone: "warning",
+          tooltip:
+            `Forward-return tracker: in risk-off regimes (Nifty < −2% vs 200EMA), the ${TOP_BAND_LABEL} band underperformed Nifty at T+5 (n=${regCell.n}, mean ${regCell.mean}%, CI ${regCell.ci95.low} to ${regCell.ci95.high}). Be selective or size smaller.`,
+        };
+      }
+    }
     const cells = ["T+5", "T+10", "T+20"].map((window) => ({
       window,
       cell: evidence(window)?.[TOP_BAND_LABEL],

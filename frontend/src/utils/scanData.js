@@ -115,10 +115,31 @@ export function joinLabels(keys, dict = SOURCE_GATE_LABELS) {
  */
 export const TOP_BAND_LABEL = "74+"; // mirrors performance.BUCKET_ORDER[0]
 
-export function topBandEvidence(performance, { minN = 20 } = {}) {
+export function topBandEvidence(performance, { minN = 20, regime = null } = {}) {
   const cell = performance?.windows?.["T+5"]?.buckets?.[TOP_BAND_LABEL];
+  const regCellRaw = regime
+    ? performance?.windows?.["T+5"]?.by_regime_buckets?.[TOP_BAND_LABEL]?.[regime]
+    : null;
+  const regimeCell =
+    regCellRaw && typeof regCellRaw.n === "number" && regCellRaw.n >= minN && regCellRaw.ci95
+      ? {
+          regime,
+          n: regCellRaw.n,
+          mean: typeof regCellRaw.mean === "number" ? regCellRaw.mean : null,
+          ci: regCellRaw.ci95,
+          established: regCellRaw.ci95.low > 0,
+          headwind: regCellRaw.ci95.high < 0,
+        }
+      : null;
   if (!cell || typeof cell.n !== "number" || !cell.ci95) {
-    return { established: false, n: cell?.n ?? 0, mean: cell?.mean ?? null, ci: null, window: "T+5" };
+    return {
+      established: false,
+      n: cell?.n ?? 0,
+      mean: cell?.mean ?? null,
+      ci: null,
+      window: "T+5",
+      regimeCell,
+    };
   }
   const established = cell.n >= minN && cell.ci95.low > 0;
   return {
@@ -127,6 +148,33 @@ export function topBandEvidence(performance, { minN = 20 } = {}) {
     mean: typeof cell.mean === "number" ? cell.mean : null,
     ci: cell.ci95,
     window: "T+5",
+    regimeCell,
+  };
+}
+
+/**
+ * Regime-level headwind detector: returns summary stats when the current
+ * regime is `risk_off` and the tracker has measured a negative T+10 (or T+5)
+ * CI across >= minN observations. Null otherwise.
+ */
+export function regimeHeadwind(performance, regime, { minN = 20 } = {}) {
+  if (regime !== "risk_off" || !performance?.by_regime) return null;
+  const t10 = performance.by_regime?.["T+10"]?.risk_off;
+  const t5 = performance.by_regime?.["T+5"]?.risk_off;
+  const t20 = performance.by_regime?.["T+20"]?.risk_off;
+  const anchor = t10 && t10.n >= minN && t10.ci95 ? t10 : t5;
+  if (!anchor || typeof anchor.n !== "number" || anchor.n < minN || !anchor.ci95) {
+    return null;
+  }
+  if (anchor.ci95.high >= 0) return null;
+  return {
+    active: true,
+    regime,
+    n: anchor.n,
+    t5Mean: typeof t5?.mean === "number" ? t5.mean : null,
+    t10Mean: typeof t10?.mean === "number" ? t10.mean : null,
+    t20Mean: typeof t20?.mean === "number" ? t20.mean : null,
+    t10Ci: anchor.ci95,
   };
 }
 
@@ -135,20 +183,26 @@ export function topBandEvidence(performance, { minN = 20 } = {}) {
  * Used by the KPI delta and the shortlist subhead so the copy can never
  * contradict the tracker again.
  */
-export function topBandClaim(performance, error) {
-  const ev = topBandEvidence(performance);
+export function topBandClaim(performance, error, regime = null) {
+  const ev = topBandEvidence(performance, { regime });
   // Distinguish "not loaded yet / failed" from "loaded, and it says no edge".
   // Collapsing those into one string is how the dashboard ended up implying the
   // tracker had found nothing when it had simply not arrived.
   if (!performance) {
     return error ? `tracker unavailable (${error})` : "tracker loading…";
   }
+  const rc = ev.regimeCell;
+  const regLabel = rc ? (rc.regime === "risk_off" ? "risk-off" : rc.regime === "risk_on" ? "risk-on" : rc.regime) : "";
+  const regSuffix =
+    rc && rc.mean != null
+      ? ` · in ${regLabel}: ${rc.mean > 0 ? "+" : ""}${rc.mean.toFixed(2)}% (n=${rc.n})`
+      : "";
   if (ev.established) {
     const mean = ev.mean == null ? "—" : `${ev.mean > 0 ? "+" : ""}${ev.mean.toFixed(2)}%`;
-    return `${TOP_BAND_LABEL} band: ${mean} vs Nifty at T+5 (n=${ev.n}, CI ${ev.ci.low}..${ev.ci.high})`;
+    return `${TOP_BAND_LABEL} band: ${mean} vs Nifty at T+5 (n=${ev.n}, CI ${ev.ci.low}..${ev.ci.high})${regSuffix}`;
   }
   if (!ev.n) return `${TOP_BAND_LABEL} band: no closed outcomes yet`;
-  return `${TOP_BAND_LABEL} band: no established edge (T+5 CI ${ev.ci ? `${ev.ci.low}..${ev.ci.high}` : "n/a"}, n=${ev.n})`;
+  return `${TOP_BAND_LABEL} band: no established edge (T+5 CI ${ev.ci ? `${ev.ci.low}..${ev.ci.high}` : "n/a"}, n=${ev.n})${regSuffix}`;
 }
 
 /**

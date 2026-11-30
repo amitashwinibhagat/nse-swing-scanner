@@ -175,3 +175,23 @@ test("the band threshold tracks the tracker's top band, not the page's mood", ()
   // top band: the v3 63 re-expressed on the v2 score scale (same 18% share).
   assert.equal(TOP_PICK_MIN_SCORE, 74);
 });
+
+import { scoreBandChip } from "./scanPlan.js";
+
+test("scoreBandChip warns on risk-off headwind for top-band scores", () => {
+  const perf = {
+    windows: {
+      "T+5": {
+        buckets: { "74+": { n: 520, mean: -0.39, ci95: { low: -0.78, high: 0.0 } } },
+        by_regime_buckets: {
+          "74+": {
+            risk_off: { n: 465, mean: -0.68, ci95: { low: -1.09, high: -0.29 } },
+          },
+        },
+      },
+    },
+  };
+  const chip = scoreBandChip(76, perf, "risk_off");
+  assert.equal(chip.label, "Risk-off headwind");
+  assert.equal(chip.tone, "warning");
+});

@@ -305,7 +305,7 @@ def test_score_version_tracks_the_weights():
     indistinguishable in the band series."""
     from settings import SCORE_VERSION, WEIGHTS
 
-    assert SCORE_VERSION == "weights-2026-11-v2"
+    assert SCORE_VERSION == "weights-2026-11-v3"
     assert "support_proximity" not in WEIGHTS, (
         "support_proximity was retired: it was mechanically 0 for 80% of gated "
         "names and duplicated the relative-strength multiplier"

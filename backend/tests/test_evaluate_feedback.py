@@ -90,6 +90,26 @@ class TestShadow(unittest.TestCase):
         # Only one component present: score must be that component x 100.
         self.assertAlmostEqual(ef._shadow_score({"quality_composite": 0.8}, {"quality_composite": 1.0}), 80.0)
 
+    def test_shadow_score_is_additive_not_multiplicative(self):
+        # With explicit relative_strength_penalty=15.0, changing weights shifts base
+        # by exact delta without scaling the 15-point penalty.
+        s1 = ef._shadow_score(
+            {"quality_composite": 0.8},
+            {"quality_composite": 1.0},
+            market_factor=0.8125,
+            relative_strength_penalty=15.0,
+            score_version="weights-2026-11-v2",
+        )
+        s2 = ef._shadow_score(
+            {"quality_composite": 0.6},
+            {"quality_composite": 1.0},
+            market_factor=0.8125,
+            relative_strength_penalty=15.0,
+            score_version="weights-2026-11-v2",
+        )
+        self.assertAlmostEqual(s1, 65.0)
+        self.assertAlmostEqual(s2, 45.0)
+
     def test_normalize(self):
         w = ef._normalize({"a": 2.0, "b": 2.0})
         self.assertAlmostEqual(sum(w.values()), 1.0)
@@ -172,9 +192,13 @@ class TestEndToEnd(unittest.TestCase):
                 )
             # support_proximity was retired in weights-2026-11-v2.
             self.assertNotIn("support_proximity", fb["meta"]["baseline_weights"])
+            self.assertIn("subscore_ic_by_regime", fb)
+            self.assertIn("subscore_ic_cross_sectional", fb)
             rep = ef.render_report(fb)
             self.assertIn("Promotion checklist", rep)
             self.assertIn("IN-SAMPLE", rep)
+            self.assertIn("Cross-sectional rank IC", rep)
+            self.assertIn("Regime-split rank IC", rep)
         finally:
             os.unlink(path)
 

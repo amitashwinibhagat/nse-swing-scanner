@@ -137,10 +137,11 @@ def _compute_technicals_impl(yf_ticker: str, period: str = "2y") -> dict:
     atr_series = compute_atr(high, low, close, ATR_PERIOD)
     current_atr = float(atr_series.iloc[-1]) if not np.isnan(atr_series.iloc[-1]) else None
 
-    # Volume surge
+    # Volume surge (include gap-down days where Close < prior Close)
     avg_vol_30 = float(volume.rolling(30, min_periods=20).mean().iloc[-1])
+    prev_close = close.shift(1)
     recent = hist.tail(10).copy()
-    recent["is_down"] = recent["Close"] < recent["Open"]
+    recent["is_down"] = (recent["Close"] < recent["Open"]) | (recent["Close"] < prev_close.tail(10))
     down_days = recent[recent["is_down"]]
     if not down_days.empty:
         peak_down_volume = float(down_days["Volume"].max())
@@ -177,14 +178,13 @@ def _compute_technicals_impl(yf_ticker: str, period: str = "2y") -> dict:
     # stabilization evidence, or is this still a falling knife? Persist the
     # raw features alongside the composite state so cohort analysis can
     # re-cut later without re-fetching.
-    rsi_series_full = compute_rsi(close, 14)
     confirmation_state = "anticipatory"
     rsi_delta_3d = None
     close_up_1d = None
     vol_ratio_3v20 = None
-    if len(rsi_series_full) >= 4 and not np.isnan(rsi_series_full.iloc[-1]):
-        rsi_now = float(rsi_series_full.iloc[-1])
-        rsi_3d_ago = float(rsi_series_full.iloc[-4]) if len(rsi_series_full) >= 4 else np.nan
+    if len(rsi_series) >= 4 and not np.isnan(rsi_series.iloc[-1]):
+        rsi_now = float(rsi_series.iloc[-1])
+        rsi_3d_ago = float(rsi_series.iloc[-4]) if len(rsi_series) >= 4 else np.nan
         if not np.isnan(rsi_3d_ago):
             rsi_delta_3d = round(rsi_now - rsi_3d_ago, 2)
     if len(close) >= 2:
@@ -269,7 +269,7 @@ def compute_technicals(yf_ticker: str, period: str = "2y") -> dict:
     history are still flagged `fifty_two_wk_high_partial`.
     """
     return cached_call(
-        f"tech:{yf_ticker}:{period}:v4",
+        f"tech:{yf_ticker}:{period}:v5",
         YF_CACHE_TTL_SECONDS,
         _compute_technicals_impl,
         yf_ticker,

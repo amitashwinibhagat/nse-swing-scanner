@@ -41,3 +41,28 @@ def test_atr_known_value():
     last = atr.iloc[-1]
     assert not np.isnan(last)
     assert last > 0
+
+
+def test_volume_surge_includes_gap_down_day(monkeypatch):
+    """A gap-down day where Close < prev_Close but Close >= Open must count as a down day."""
+    import technicals
+
+    n = 260
+    dates = pd.date_range("2025-01-01", periods=n, freq="B")
+    df = pd.DataFrame({
+        "Open": np.full(n, 100.0),
+        "High": np.full(n, 102.0),
+        "Low": np.full(n, 98.0),
+        "Close": np.full(n, 101.0),   # intraday green (Close >= Open)
+        "Volume": np.full(n, 1_000_000.0),
+    }, index=dates)
+    # Gap-down capitulation on -2 day: opens at 90, closes at 91 (Close >= Open, but Close < prev_Close 101)
+    df.iloc[-2, df.columns.get_loc("Open")] = 90.0
+    df.iloc[-2, df.columns.get_loc("Close")] = 91.0
+    df.iloc[-2, df.columns.get_loc("Volume")] = 5_000_000.0
+
+    monkeypatch.setattr(technicals.yf, "Ticker", lambda _: type("T", (), {"history": lambda *a, **kw: df})())
+    out = technicals._compute_technicals_impl("GAPTEST.NS")
+    assert out["error"] is None
+    assert out["peak_down_day_volume_10d"] == 5_000_000.0
+    assert out["volume_surge_factor"] > 4.0

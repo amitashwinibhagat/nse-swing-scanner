@@ -825,3 +825,37 @@ class TestPayloadSplit(unittest.TestCase):
             {"per_name": [{"symbol": "C"}]}
         ) == [{"symbol": "C"}]
         assert performance.load_per_name_rows({}, path_hint="/nonexistent") == []
+
+
+class TestAdditivePenaltyRecovery:
+    def test_recovers_hard_penalty_on_additive_era_rows(self):
+        """Regression: base=86.2 with -15 penalty has mcf=0.826 (>0.70), which
+        previously snapped to -8 instead of -15 (+7.0 score inflation)."""
+        subs = {
+            "valuation_compression": 0.862,
+            "oversold_positioning": 0.862,
+            "drawdown_sweetspot": 0.862,
+            "volume_capitulation": 0.862,
+            "quality_composite": 0.862,
+            "conviction_holding": 0.862,
+        }
+        # Explicit relative_strength_penalty wins directly
+        s_direct = performance.score_under_current_scheme(
+            subs,
+            market_correction_factor=0.826,
+            relative_strength_penalty=15.0,
+            score_version="weights-2026-11-v2",
+        )
+        assert s_direct == 71.2
+
+        # Even without explicit penalty, additive-era score_version + mcf recovers 15.0
+        s_inferred = performance.score_under_current_scheme(
+            subs,
+            market_correction_factor=0.826,
+            score_version="weights-2026-11-v2",
+        )
+        assert s_inferred == 71.2
+
+        # Legacy multiplicative rows still map <=0.70 -> 15, <1.0 -> 8
+        assert performance.relative_strength_penalty_from_factor(0.70, score_version=None) == 15.0
+        assert performance.relative_strength_penalty_from_factor(0.85, score_version=None) == 8.0

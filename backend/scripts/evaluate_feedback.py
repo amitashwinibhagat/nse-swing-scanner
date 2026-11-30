@@ -64,20 +64,28 @@ def _bootstrap_path() -> None:
 
 _bootstrap_path()
 from settings import WEIGHTS  # noqa: E402  (backend/settings.py)
-from performance import BUCKET_ORDER, cohort_stats, load_per_name_rows, score_bucket  # noqa: E402
+from performance import (  # noqa: E402
+    BUCKET_ORDER,
+    cohort_stats,
+    load_per_name_rows,
+    relative_strength_penalty_from_factor,
+    score_bucket,
+)
 
 WINDOWS = ["T+5", "T+10", "T+20"]
 IC_MIN_N = 30          # below this, an IC is reported but flagged unusable
+CS_MIN_N = 10          # minimum rows in a single snapshot date for cross-sectional IC
 CI_MIN_N = 20          # cohort_stats CI suppression threshold (mirrors UI)
 BOOTSTRAP_RESAMPLES = 300
 BOOTSTRAP_SEED = 42
 SUB_SCORE_KEYS = sorted(WEIGHTS.keys())
+REGIMES = ["neutral", "risk_off", "risk_on"]
 
 PROMOTION_CHECKLIST = [
     "Out-of-sample: the candidate weights beat baseline on the tracker's "
     "top-band mean excess for 4 consecutive weekly runs (not just this "
     "in-sample report).",
-    "The candidate's top-band (63+) T+5 mean CI sits above the baseline's, "
+    f"The candidate's top-band ({BUCKET_ORDER[0]}) T+5 mean CI sits above the baseline's, "
     "with n >= 20 in both.",
     "No band's hit rate regresses by more than 5 points without a "
     "documented trade-off rationale.",
@@ -170,6 +178,54 @@ def subscore_ics(rows, window):
     return out
 
 
+def subscore_ics_cross_sectional(rows, window, min_per_date=CS_MIN_N):
+    """Fama-MacBeth per-snapshot-date mean rank IC + t-statistic.
+
+    Eliminates time-series regime confounding (e.g. risk_off vs neutral waves)
+    by ranking stocks only against other stocks in the same snapshot.
+    """
+    by_snap = defaultdict(list)
+    for r in rows:
+        snap = r.get("snapshot")
+        if snap:
+            by_snap[snap].append(r)
+
+    out = {}
+    for key in SUB_SCORE_KEYS:
+        date_ics = []
+        for snap in sorted(by_snap):
+            pairs = []
+            for r in by_snap[snap]:
+                sub = (r.get("sub_scores") or {}).get(key)
+                w = (r.get("windows") or {}).get(window) or {}
+                v = w.get("excess_return_pct")
+                if isinstance(sub, (int, float)) and isinstance(v, (int, float)) and not w.get("untrackable"):
+                    pairs.append((float(sub), float(v)))
+            if len(pairs) >= min_per_date:
+                ic = spearman_ic([p[0] for p in pairs], [p[1] for p in pairs])
+                if ic is not None:
+                    date_ics.append(ic)
+        d = len(date_ics)
+        if d == 0:
+            out[key] = {"mean_ic": None, "t_stat": None, "pos_pct": None, "dates": 0}
+            continue
+        mean_ic = sum(date_ics) / d
+        t_stat = None
+        if d >= 2:
+            var = sum((x - mean_ic) ** 2 for x in date_ics) / (d - 1)
+            sd = var ** 0.5
+            if sd > 0:
+                t_stat = round(mean_ic / (sd / (d ** 0.5)), 2)
+        pos_pct = round(sum(1 for x in date_ics if x > 0) / d, 3)
+        out[key] = {
+            "mean_ic": round(mean_ic, 3),
+            "t_stat": t_stat,
+            "pos_pct": pos_pct,
+            "dates": d,
+        }
+    return out
+
+
 def confirmation_ab(rows, window="T+5"):
     """Confirmed vs anticipatory outcome cohorts (reuse tracker stats)."""
     groups = {"confirmed": [], "anticipatory": []}
@@ -186,16 +242,20 @@ def confirmation_ab(rows, window="T+5"):
 # Shadow re-scoring
 # --------------------------------------------------------------------------
 
-def _shadow_score(sub_scores, weights, market_factor=1.0):
+def _shadow_score(
+    sub_scores,
+    weights,
+    market_factor=1.0,
+    relative_strength_penalty=None,
+    score_version=None,
+):
     """
     Mirror scanner.py: renormalised weighted blend, then an ADDITIVE
     relative-strength penalty.
 
-    `market_factor` is the reported *equivalent multiplier* (1.0 - penalty/base),
-    kept in the stored rows for contract compatibility. Converting it back to
-    points here keeps the shadow re-scoring on the same rule as production — a
-    multiplicative application would silently reintroduce the score ceiling the
-    additive change removed.
+    Uses `relative_strength_penalty` directly when available; otherwise recovers
+    the additive penalty via `relative_strength_penalty_from_factor`. Never
+    multiplies `base * market_factor`.
     """
     num, den = 0.0, 0.0
     for k, w in weights.items():
@@ -206,10 +266,15 @@ def _shadow_score(sub_scores, weights, market_factor=1.0):
     if den <= 0:
         return None
     base = 100.0 * num / den
-    if isinstance(market_factor, (int, float)) and market_factor < 1.0:
-        # base * factor == base - penalty  =>  penalty == base * (1 - factor)
-        return max(0.0, base - base * (1.0 - float(market_factor)))
-    return base
+    if isinstance(relative_strength_penalty, (int, float)):
+        penalty = float(relative_strength_penalty)
+    else:
+        penalty = relative_strength_penalty_from_factor(
+            market_factor,
+            base_score=base,
+            score_version=score_version,
+        )
+    return max(0.0, base - penalty)
 
 
 def _normalize(weights):
@@ -245,7 +310,15 @@ def shadow_compare(rows, candidates):
         market_factor = r.get("market_correction_factor")
         if not isinstance(market_factor, (int, float)):
             market_factor = 1.0
-        base_score = _shadow_score(sub, candidates["baseline"], market_factor)
+        rs_penalty = r.get("relative_strength_penalty")
+        score_version = r.get("score_version")
+        base_score = _shadow_score(
+            sub,
+            candidates["baseline"],
+            market_factor,
+            relative_strength_penalty=rs_penalty,
+            score_version=score_version,
+        )
         if base_score is None:
             continue
         stored = r.get("score")
@@ -260,7 +333,13 @@ def shadow_compare(rows, candidates):
                 score = (
                     base_score
                     if cname == "baseline"
-                    else _shadow_score(sub, cweights, market_factor)
+                    else _shadow_score(
+                        sub,
+                        cweights,
+                        market_factor,
+                        relative_strength_penalty=rs_penalty,
+                        score_version=score_version,
+                    )
                 )
                 if score is None:
                     continue
@@ -330,6 +409,11 @@ def build_feedback(perf_path: Path) -> dict:
     ]
 
     ics = {w: subscore_ics(rows, w) for w in WINDOWS}
+    ics_by_regime = {
+        rg: {w: subscore_ics([r for r in rows if r.get("regime") == rg], w) for w in WINDOWS}
+        for rg in REGIMES
+    }
+    ics_cross_sectional = {w: subscore_ics_cross_sectional(rows, w) for w in WINDOWS}
     candidates = {"baseline": _normalize(dict(WEIGHTS))}
     try:
         candidates["ic_proportional"] = ic_proportional_weights(ics)
@@ -351,6 +435,8 @@ def build_feedback(perf_path: Path) -> dict:
             "in_sample": True,
         },
         "subscore_ic": ics,
+        "subscore_ic_by_regime": ics_by_regime,
+        "subscore_ic_cross_sectional": ics_cross_sectional,
         "confirmation_ab": {w: confirmation_ab(rows, w) for w in WINDOWS},
         "shadow": shadow,
         "top_band_lift": {w: top_band_lift(shadow, w) for w in WINDOWS},
@@ -384,6 +470,35 @@ def render_report(fb: dict) -> str:
                 f"| {cell['n']} | {'yes' if cell['usable'] else 'no'} |"
             )
         ap("")
+    ap("## Cross-sectional rank IC (per-snapshot mean)")
+    ap("")
+    ap("| Sub-score | T+5 mean (t, dates) | T+10 mean (t, dates) | T+20 mean (t, dates) |")
+    ap("|---|---|---|---|")
+    cs = fb.get("subscore_ic_cross_sectional") or {}
+    for k in SUB_SCORE_KEYS:
+        cells = []
+        for w in WINDOWS:
+            c = (cs.get(w) or {}).get(k) or {}
+            if c.get("mean_ic") is None:
+                cells.append("—")
+            else:
+                t_str = f"t={c['t_stat']:+.1f}" if c.get("t_stat") is not None else "t=—"
+                cells.append(f"{c['mean_ic']:+.3f} ({t_str}, d={c['dates']})")
+        ap(f"| {k} | {' | '.join(cells)} |")
+    ap("")
+    ap("## Regime-split rank IC (T+10)")
+    ap("")
+    ap("| Sub-score | neutral IC (n) | risk_off IC (n) |")
+    ap("|---|---|---|")
+    by_reg = fb.get("subscore_ic_by_regime") or {}
+    for k in SUB_SCORE_KEYS:
+        neu = ((by_reg.get("neutral") or {}).get("T+10") or {}).get(k) or {}
+        rof = ((by_reg.get("risk_off") or {}).get("T+10") or {}).get(k) or {}
+        ap(
+            f"| {k} | {neu.get('ic')} ({neu.get('n', 0)}) "
+            f"| {rof.get('ic')} ({rof.get('n', 0)}) |"
+        )
+    ap("")
     ap("## Confirmation A/B")
     ap("")
     ap("| Window | Confirmed mean (n) | Anticipatory mean (n) |")

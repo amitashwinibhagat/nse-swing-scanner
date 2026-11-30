@@ -195,3 +195,22 @@ def test_corrupt_history_index_is_rebuilt_not_truncated(tmp_path):
     files = sorted(entry["file"] for entry in index)
     assert files == ["2026-11-04-am.json", "2026-11-04-pm.json", "2026-11-05-am.json"]
     assert len(rebuild_index_from_disk(str(snaps))) == 3
+
+
+def test_compact_scan_payload_preserves_additive_penalty_fields():
+    scan = {
+        "generated_at": "2026-11-09T10:30:00+00:00",
+        "stocks": [{
+            "symbol": "ATUL",
+            "gate_pass": True,
+            "swing_score": 71.2,
+            "base_score": 86.2,
+            "relative_strength_penalty": 15.0,
+            "market_correction_factor": 0.826,
+            "score_version": "weights-2026-11-v2",
+        }],
+    }
+    compact = snapshot_writer.compact_scan_payload(scan)
+    row = compact["stocks"][0]
+    assert row["base_score"] == 86.2
+    assert row["relative_strength_penalty"] == 15.0

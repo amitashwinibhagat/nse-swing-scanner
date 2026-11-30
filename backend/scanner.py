@@ -87,15 +87,20 @@ def _score_valuation(pe_now, pe_5y_avg) -> float:
 
 
 def _score_rsi(rsi) -> float:
+    """Score RSI-14 inside the [25, 40] gate window.
+
+    Peaks at [27, 33] (genuinely oversold without extreme knife-catch),
+    tapers gently to 0.6 at 25, and linearly down to 0.0 at 40.
+    """
     if rsi is None or np.isnan(rsi):
         return np.nan
-    if 32 <= rsi <= 38:
-        return 1.0
-    if rsi < 25 or rsi > 45:
+    if rsi < 25 or rsi > 40:
         return 0.0
-    if rsi < 32:
-        return float((rsi - 25) / 7)
-    return float(max(0, (45 - rsi) / 7))
+    if 27 <= rsi <= 33:
+        return 1.0
+    if rsi < 27:
+        return float(0.6 + 0.4 * (rsi - 25) / 2.0)
+    return float(max(0.0, (40 - rsi) / 7.0))
 
 
 def _score_drawdown(pct_off_high) -> float:
@@ -605,7 +610,9 @@ def evaluate_stock(
         # the relative-strength multiplier. See settings.WEIGHTS.
         "drawdown_sweetspot": _score_drawdown(pct_off_high),
         "volume_capitulation": _score_volume(tech.get("volume_surge_factor")),
-        "quality_composite": _score_quality(None, None, f_score, None),
+        "quality_composite": _score_quality(
+            fsc.get("roe"), fsc.get("opm"), f_score, fsc.get("de_ratio")
+        ),
         "conviction_holding": _score_conviction(holdings_data),
     }
 
@@ -1021,6 +1028,9 @@ def to_json_records(df: pd.DataFrame) -> list:
             "adtv_value_inr_approx": _json_safe(r.get("tech_adtv_value_inr_approx")),
             "f_score": _json_safe(r.get("fscore_f_score")),
             "f_score_components_available": _json_safe(r.get("fscore_f_score_components_available")),
+            "roe": _json_safe(r.get("fscore_roe")),
+            "opm": _json_safe(r.get("fscore_opm")),
+            "de_ratio": _json_safe(r.get("fscore_de_ratio")),
             "avg_pe_5y": _json_safe(r.get("pe5y_avg_pe_5y")),
             "trailing_pe": _json_safe(r.get("pe5y_trailing_pe_check")),
             # New fields

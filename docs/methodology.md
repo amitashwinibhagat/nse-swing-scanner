@@ -62,11 +62,18 @@ Sum of weighted sub-scores in [0, 1], each in [0, 1].
 | Sub-score | Source | Weight |
 |---|---|---|
 | `valuation_compression` | trailingPE vs 5Y avg PE | 4/17 ≈ 0.235 |
-| `oversold_positioning` | RSI(14) | 3/17 ≈ 0.176 |
+| `oversold_positioning` | RSI(14) inside [25, 40] (peaks at 27–33) | 3/17 ≈ 0.176 |
 | `drawdown_sweetspot` | pct off 52W high | 2/17 ≈ 0.118 |
-| `volume_capitulation` | peak down-day volume / 30d avg | 2/17 ≈ 0.118 |
-| `quality_composite` | F-Score | 4/17 ≈ 0.235 |
+| `volume_capitulation` | peak down-day volume (incl. gap-downs) / 30d avg | 2/17 ≈ 0.118 |
+| `quality_composite` | ROE, OPM, F-Score, D/E | 4/17 ≈ 0.235 |
 | `conviction_holding` | promoter+FII+DII | 2/17 ≈ 0.118 |
+
+In `weights-2026-11-v3`, `quality_composite` was activated with all four
+balance-sheet/income inputs (ROE, operating margin, Piotroski F-Score, and
+debt-to-equity, previously passing `None` for the three ratios), `_score_rsi`
+was realigned to the `[25, 40]` gate window (peaking at 27–33 instead of
+32–38), and `volume_capitulation` was updated to include gap-down sessions
+(`Close < prev_Close`).
 
 `support_proximity` was removed in `weights-2026-11-v2`. It scored
 `1 - |pct_from_ema200| / 5`, which is **0.0 for 80% of gate-passed names**:

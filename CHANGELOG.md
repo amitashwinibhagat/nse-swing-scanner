@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.8.3 — Signal accuracy, penalty recovery, and regime-aware forecasts
+
+### Signal & scoring (`weights-2026-11-v3`)
+
+- **Full `quality_composite` activation**: `backend/fscore.py` now extracts
+  `roe`, `opm`, and `de_ratio` from the already-fetched financial statements
+  (with negative-equity guards), and `backend/scanner.py` passes them to
+  `_score_quality()` instead of `None`. Bumped `fscore` cache key to `:v2`.
+- **Aligned `_score_rsi` curve**: Realigned `_score_rsi` with the `[25, 40]`
+  gate window (peaking at `[27, 33]`, tapering to `0.6` at `25` and `0.0` at
+  `40`), eliminating the inversion where `RSI=40` outscored `RSI=28`.
+- **Gap-down capitulation volume**: `backend/technicals.py` now counts
+  `Close < prev_Close` alongside `Close < Open` in `volume_surge_factor` and
+  reuses `rsi_series`. Bumped technicals cache key to `:v5`.
+
+### Attribution & feedback loop integrity
+
+- **Additive RS penalty recovery**: `snapshot_writer.py` now persists
+  `base_score` and `relative_strength_penalty`. `performance.py` and
+  `evaluate_feedback.py` recover the true additive penalty on `weights-2026-11-v2+`
+  rows instead of misclassifying `mcf > 0.70` as `-8` (+7.0 score inflation) or
+  applying `market_factor` multiplicatively in shadow re-scoring.
+- **Cross-sectional & regime-split ICs**: `evaluate_feedback.py` now computes
+  per-snapshot-date mean rank ICs (Fama-MacBeth) and regime-split ICs
+  (`neutral`, `risk_off`, `risk_on`), and reads `BUCKET_ORDER[0]` dynamically
+  in `PROMOTION_CHECKLIST`.
+
+### Regime-aware dashboard
+
+- `scanData.js`, `scanPlan.js`, `App.jsx`, and `PerformanceSection.jsx` now
+  surface `neutral` vs `risk_off` tracker evidence, warn on `risk_off`
+  headwinds, and display `Mean 95% CI` and `Hit rate` in the regime table.
+
 ## 1.8.2 — The scheduler fires
 
 A one-shot probe function was deployed and left to run at a real scheduled

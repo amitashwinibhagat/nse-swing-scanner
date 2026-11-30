@@ -207,6 +207,8 @@ export default function PerformanceSection({ data }) {
                   <th>Regime</th>
                   <th>N</th>
                   <th>Median excess</th>
+                  <th>Mean 95% CI</th>
+                  <th>Hit rate</th>
                   <th>IQR</th>
                 </tr>
               </thead>
@@ -216,6 +218,7 @@ export default function PerformanceSection({ data }) {
                     const cell = data.by_regime[w]?.[rg];
                     if (!cell || cell.n === 0) return [];
                     const insufficient = cell.n < REGIME_N_FLOOR;
+                    const showHit = cell.hit_rate != null && cell.n >= HIT_RATE_N_FLOOR;
                     return [
                       <tr key={`${w}-${rg}`}>
                         <td>{w}</td>
@@ -225,6 +228,18 @@ export default function PerformanceSection({ data }) {
                           {insufficient || cell.median == null
                             ? "insufficient data"
                             : `${cell.median > 0 ? "+" : ""}${cell.median}%`}
+                        </td>
+                        <td className="perf-ci">
+                          {cell.ci95
+                            ? `${cell.ci95.low > 0 ? "+" : ""}${cell.ci95.low}% → ${cell.ci95.high > 0 ? "+" : ""}${cell.ci95.high}%`
+                            : "n<30"}
+                        </td>
+                        <td>
+                          {showHit
+                            ? `${Math.round(cell.hit_rate * 100)}%`
+                            : cell.n > 0
+                              ? `n<${HIT_RATE_N_FLOOR}`
+                              : "—"}
                         </td>
                         <td>
                           {insufficient || cell.q1 == null || cell.q3 == null

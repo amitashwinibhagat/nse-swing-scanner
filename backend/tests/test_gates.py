@@ -421,3 +421,64 @@ def test_lenient_pass_marker_survives_into_gate_results():
     assert scanner._gate_reason(True, None) is None
     # A real failure keeps its reason untouched.
     assert scanner._gate_reason(False, "rsi 50 outside") == "rsi 50 outside"
+
+
+def test_score_rsi_aligned_with_gate_window():
+    import pytest
+    import scanner
+
+    assert scanner._score_rsi(24.9) == 0.0
+    assert scanner._score_rsi(25.0) == pytest.approx(0.6)
+    assert scanner._score_rsi(27.0) == pytest.approx(1.0)
+    assert scanner._score_rsi(30.0) == pytest.approx(1.0)
+    assert scanner._score_rsi(33.0) == pytest.approx(1.0)
+    assert scanner._score_rsi(40.0) == pytest.approx(0.0)
+    assert scanner._score_rsi(40.1) == 0.0
+    # Lower RSI inside [27, 40] scores strictly higher than higher RSI
+    assert scanner._score_rsi(29.0) > scanner._score_rsi(38.0)
+
+
+def test_fscore_extracts_quality_ratios_and_handles_negative_equity(monkeypatch):
+    import pandas as pd
+    import pytest
+    import fscore
+
+    cols = [pd.Timestamp("2026-03-31"), pd.Timestamp("2025-03-31")]
+    fin = pd.DataFrame({
+        cols[0]: [200.0, 1000.0, 400.0, 250.0],
+        cols[1]: [150.0, 900.0, 350.0, 200.0],
+    }, index=["Net Income", "Total Revenue", "Gross Profit", "Operating Income"])
+    bs = pd.DataFrame({
+        cols[0]: [2000.0, 100.0, 500.0, 200.0, 100.0, 1000.0, 300.0],
+        cols[1]: [1800.0, 150.0, 400.0, 220.0, 100.0, 900.0, 350.0],
+    }, index=[
+        "Total Assets", "Long Term Debt", "Current Assets", "Current Liabilities",
+        "Share Issued", "Stockholders Equity", "Total Debt",
+    ])
+    cf = pd.DataFrame({
+        cols[0]: [250.0],
+        cols[1]: [180.0],
+    }, index=["Operating Cash Flow"])
+
+    monkeypatch.setattr(
+        fscore,
+        "_get_ticker",
+        lambda _: type("T", (), {"financials": fin, "balance_sheet": bs, "cashflow": cf})(),
+    )
+    res = fscore._compute_fscore_impl("QUAL.NS")
+    assert res["error"] is None
+    assert res["roe"] == pytest.approx(0.2)
+    assert res["opm"] == pytest.approx(0.25)
+    assert res["de_ratio"] == pytest.approx(0.3)
+
+    # Negative equity edge case: must not produce fake positive ROE or negative D/E
+    bs_neg = bs.copy()
+    bs_neg.loc["Stockholders Equity", cols[0]] = -500.0
+    monkeypatch.setattr(
+        fscore,
+        "_get_ticker",
+        lambda _: type("T", (), {"financials": fin, "balance_sheet": bs_neg, "cashflow": cf})(),
+    )
+    res_neg = fscore._compute_fscore_impl("NEG.NS")
+    assert res_neg["roe"] == 0.0
+    assert res_neg["de_ratio"] == 2.0

@@ -80,7 +80,7 @@ WEIGHTS = {
     "conviction_holding": 2 / 17,
 }
 
-SCORE_VERSION = "weights-2026-11-v2"
+SCORE_VERSION = "weights-2026-11-v3"
 
 # Relative-strength penalty, in SCORE POINTS (additive), not as a multiplier.
 #
