@@ -1,21 +1,5 @@
 [
   {
-    "date": "2026-09-02",
-    "slot": "am",
-    "file": "2026-09-02-am.json",
-    "generated_at": "2026-09-02T05:35:50.359064+00:00",
-    "universe_size": 500,
-    "gate_pass_count": 47
-  },
-  {
-    "date": "2026-09-02",
-    "slot": "pm",
-    "file": "2026-09-02-pm.json",
-    "generated_at": "2026-09-02T14:40:38.860524+00:00",
-    "universe_size": 500,
-    "gate_pass_count": 47
-  },
-  {
     "date": "2026-09-03",
     "slot": "am",
     "file": "2026-09-03-am.json",
@@ -1044,6 +1028,14 @@
     "slot": "pm",
     "file": "2026-12-01-pm.json",
     "generated_at": "2026-12-01T16:50:37.720319+00:00",
+    "universe_size": 501,
+    "gate_pass_count": 11
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "am",
+    "file": "2026-12-02-am.json",
+    "generated_at": "2026-12-02T03:33:02.409283+00:00",
     "universe_size": 501,
     "gate_pass_count": 11
   }
