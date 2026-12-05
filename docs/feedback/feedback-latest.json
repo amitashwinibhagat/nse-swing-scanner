@@ -3,83 +3,83 @@
   "T+10": {
    "anticipatory": {
     "ci95": {
-     "high": -1.35,
-     "low": -1.85
+     "high": -1.46,
+     "low": -1.98
     },
-    "hit_rate": 0.37,
-    "mean": -1.6,
-    "median": -1.39,
-    "n": 2227,
-    "q1": -4.64,
-    "q3": 1.62
+    "hit_rate": 0.364,
+    "mean": -1.73,
+    "median": -1.51,
+    "n": 2119,
+    "q1": -4.75,
+    "q3": 1.54
    },
    "confirmed": {
     "ci95": {
-     "high": -1.03,
-     "low": -2.11
+     "high": -1.21,
+     "low": -2.38
     },
-    "hit_rate": 0.368,
-    "mean": -1.59,
-    "median": -1.27,
-    "n": 359,
-    "q1": -4.38,
-    "q3": 1.31
+    "hit_rate": 0.34,
+    "mean": -1.79,
+    "median": -1.34,
+    "n": 341,
+    "q1": -4.61,
+    "q3": 1.07
    }
   },
   "T+20": {
    "anticipatory": {
     "ci95": {
-     "high": -3.56,
-     "low": -4.32
+     "high": -3.99,
+     "low": -4.74
     },
-    "hit_rate": 0.304,
-    "mean": -3.94,
-    "median": -3.65,
-    "n": 2184,
-    "q1": -9.09,
-    "q3": 1.07
+    "hit_rate": 0.287,
+    "mean": -4.36,
+    "median": -4.04,
+    "n": 2016,
+    "q1": -9.66,
+    "q3": 0.81
    },
    "confirmed": {
     "ci95": {
-     "high": -2.47,
-     "low": -4.14
+     "high": -2.88,
+     "low": -4.58
     },
-    "hit_rate": 0.296,
-    "mean": -3.35,
-    "median": -3.5,
-    "n": 348,
-    "q1": -7.53,
-    "q3": 0.89
+    "hit_rate": 0.264,
+    "mean": -3.76,
+    "median": -3.89,
+    "n": 322,
+    "q1": -7.82,
+    "q3": 0.45
    }
   },
   "T+5": {
    "anticipatory": {
     "ci95": {
-     "high": -0.25,
-     "low": -0.56
+     "high": -0.21,
+     "low": -0.53
     },
-    "hit_rate": 0.446,
-    "mean": -0.4,
-    "median": -0.38,
-    "n": 2287,
-    "q1": -2.5,
-    "q3": 1.71
+    "hit_rate": 0.444,
+    "mean": -0.37,
+    "median": -0.41,
+    "n": 2236,
+    "q1": -2.59,
+    "q3": 1.82
    },
    "confirmed": {
     "ci95": {
-     "high": -0.6,
-     "low": -1.42
+     "high": -0.65,
+     "low": -1.47
     },
-    "hit_rate": 0.39,
-    "mean": -1.0,
-    "median": -0.85,
-    "n": 367,
-    "q1": -2.94,
-    "q3": 1.54
+    "hit_rate": 0.378,
+    "mean": -1.05,
+    "median": -0.98,
+    "n": 349,
+    "q1": -3.03,
+    "q3": 1.37
    }
   }
  },
- "generated_at": "2026-11-28T12:46:54.042140+00:00",
+ "generated_at": "2026-12-05T13:01:26.455246+00:00",
  "meta": {
   "baseline_weights": {
    "conviction_holding": 0.1176,
@@ -93,184 +93,184 @@
   "bootstrap_seed": 42,
   "ic_min_n": 30,
   "in_sample": true,
-  "rows_closed_any_window": 2654,
-  "rows_total": 2779
+  "rows_closed_any_window": 2585,
+  "rows_total": 2662
  },
  "promotion_checklist": [
   "Out-of-sample: the candidate weights beat baseline on the tracker's top-band mean excess for 4 consecutive weekly runs (not just this in-sample report).",
-  "The candidate's top-band (63+) T+5 mean CI sits above the baseline's, with n >= 20 in both.",
+  "The candidate's top-band (74+) T+5 mean CI sits above the baseline's, with n >= 20 in both.",
   "No band's hit rate regresses by more than 5 points without a documented trade-off rationale.",
   "The weight change is a single commit touching only backend/settings.py WEIGHTS + CHANGELOG.md, so the tracker can attribute the regime change to score_version."
  ],
  "shadow": {
-  "baseline_score_mismatch_gt5": 401,
-  "rows_used": 2779,
+  "baseline_score_mismatch_gt5": 0,
+  "rows_used": 2662,
   "windows": {
    "T+10": {
     "baseline": {
      "53-64": {
-      "hit_rate": 0.366,
-      "mean": -1.73,
-      "n": 789
+      "hit_rate": 0.341,
+      "mean": -1.96,
+      "n": 791
      },
      "64-70": {
-      "hit_rate": 0.341,
-      "mean": -1.65,
-      "n": 370
+      "hit_rate": 0.363,
+      "mean": -1.75,
+      "n": 344
      },
      "70-74": {
-      "hit_rate": 0.413,
-      "mean": -1.42,
-      "n": 167
+      "hit_rate": 0.372,
+      "mean": -1.66,
+      "n": 172
      },
      "74+": {
-      "hit_rate": 0.4,
-      "mean": -1.51,
-      "n": 418
+      "hit_rate": 0.386,
+      "mean": -1.63,
+      "n": 459
      },
      "<53": {
       "hit_rate": 0.363,
-      "mean": -1.52,
-      "n": 842
+      "mean": -1.56,
+      "n": 694
      }
     },
     "ic_proportional": {
      "53-64": {
-      "hit_rate": 0.369,
-      "mean": -1.73,
-      "n": 681
+      "hit_rate": 0.378,
+      "mean": -1.56,
+      "n": 715
      },
      "64-70": {
-      "hit_rate": 0.413,
-      "mean": -1.0,
-      "n": 310
+      "hit_rate": 0.371,
+      "mean": -1.47,
+      "n": 278
      },
      "70-74": {
-      "hit_rate": 0.391,
-      "mean": -1.12,
-      "n": 138
+      "hit_rate": 0.404,
+      "mean": -1.47,
+      "n": 146
      },
      "74+": {
-      "hit_rate": 0.406,
-      "mean": -1.96,
-      "n": 224
+      "hit_rate": 0.368,
+      "mean": -1.9,
+      "n": 272
      },
      "<53": {
-      "hit_rate": 0.351,
-      "mean": -1.66,
-      "n": 1233
+      "hit_rate": 0.339,
+      "mean": -1.91,
+      "n": 1049
      }
     }
    },
    "T+20": {
     "baseline": {
      "53-64": {
-      "hit_rate": 0.337,
-      "mean": -3.68,
-      "n": 771
+      "hit_rate": 0.314,
+      "mean": -4.24,
+      "n": 757
      },
      "64-70": {
-      "hit_rate": 0.275,
-      "mean": -4.41,
-      "n": 360
+      "hit_rate": 0.301,
+      "mean": -3.99,
+      "n": 326
      },
      "70-74": {
-      "hit_rate": 0.307,
-      "mean": -3.98,
-      "n": 163
+      "hit_rate": 0.255,
+      "mean": -4.73,
+      "n": 165
      },
      "74+": {
-      "hit_rate": 0.288,
-      "mean": -4.16,
-      "n": 417
+      "hit_rate": 0.258,
+      "mean": -4.55,
+      "n": 454
      },
      "<53": {
-      "hit_rate": 0.29,
-      "mean": -3.6,
-      "n": 821
+      "hit_rate": 0.264,
+      "mean": -4.16,
+      "n": 636
      }
     },
     "ic_proportional": {
      "53-64": {
-      "hit_rate": 0.336,
-      "mean": -3.68,
-      "n": 655
+      "hit_rate": 0.3,
+      "mean": -4.22,
+      "n": 670
      },
      "64-70": {
-      "hit_rate": 0.314,
-      "mean": -3.17,
-      "n": 303
+      "hit_rate": 0.374,
+      "mean": -2.64,
+      "n": 265
      },
      "70-74": {
-      "hit_rate": 0.355,
-      "mean": -3.63,
-      "n": 138
+      "hit_rate": 0.259,
+      "mean": -5.06,
+      "n": 135
      },
      "74+": {
-      "hit_rate": 0.211,
-      "mean": -5.62,
-      "n": 223
+      "hit_rate": 0.195,
+      "mean": -5.68,
+      "n": 267
      },
      "<53": {
-      "hit_rate": 0.293,
-      "mean": -3.82,
-      "n": 1213
+      "hit_rate": 0.276,
+      "mean": -4.27,
+      "n": 1001
      }
     }
    },
    "T+5": {
     "baseline": {
      "53-64": {
-      "hit_rate": 0.453,
-      "mean": -0.49,
-      "n": 805
+      "hit_rate": 0.459,
+      "mean": -0.38,
+      "n": 835
      },
      "64-70": {
-      "hit_rate": 0.423,
-      "mean": -0.32,
-      "n": 378
+      "hit_rate": 0.416,
+      "mean": -0.41,
+      "n": 363
      },
      "70-74": {
-      "hit_rate": 0.406,
-      "mean": -0.46,
-      "n": 170
+      "hit_rate": 0.402,
+      "mean": -0.54,
+      "n": 174
      },
      "74+": {
-      "hit_rate": 0.431,
-      "mean": -0.62,
-      "n": 422
+      "hit_rate": 0.409,
+      "mean": -0.76,
+      "n": 464
      },
      "<53": {
-      "hit_rate": 0.44,
-      "mean": -0.5,
-      "n": 879
+      "hit_rate": 0.441,
+      "mean": -0.37,
+      "n": 749
      }
     },
     "ic_proportional": {
      "53-64": {
-      "hit_rate": 0.425,
-      "mean": -0.46,
-      "n": 703
+      "hit_rate": 0.42,
+      "mean": -0.44,
+      "n": 731
      },
      "64-70": {
-      "hit_rate": 0.461,
-      "mean": -0.38,
-      "n": 317
+      "hit_rate": 0.419,
+      "mean": -0.69,
+      "n": 284
      },
      "70-74": {
-      "hit_rate": 0.418,
-      "mean": -0.37,
-      "n": 141
+      "hit_rate": 0.4,
+      "mean": -0.65,
+      "n": 155
      },
      "74+": {
-      "hit_rate": 0.414,
+      "hit_rate": 0.421,
       "mean": -0.56,
-      "n": 227
+      "n": 280
      },
      "<53": {
-      "hit_rate": 0.446,
-      "mean": -0.53,
-      "n": 1266
+      "hit_rate": 0.456,
+      "mean": -0.37,
+      "n": 1135
      }
     }
    }
@@ -280,123 +280,11 @@
   "T+10": {
    "conviction_holding": {
     "ci95": [
-     0.029,
-     0.116
-    ],
-    "ic": 0.072,
-    "n": 1814,
-    "usable": true
-   },
-   "drawdown_sweetspot": {
-    "ci95": [
-     -0.041,
-     0.04
-    ],
-    "ic": 0.002,
-    "n": 2586,
-    "usable": true
-   },
-   "oversold_positioning": {
-    "ci95": [
-     -0.062,
-     0.017
-    ],
-    "ic": -0.021,
-    "n": 2586,
-    "usable": true
-   },
-   "quality_composite": {
-    "ci95": [
-     0.007,
-     0.086
-    ],
-    "ic": 0.046,
-    "n": 2586,
-    "usable": true
-   },
-   "valuation_compression": {
-    "ci95": [
-     0.033,
-     0.114
-    ],
-    "ic": 0.071,
-    "n": 2319,
-    "usable": true
-   },
-   "volume_capitulation": {
-    "ci95": [
      0.017,
-     0.1
-    ],
-    "ic": 0.062,
-    "n": 2586,
-    "usable": true
-   }
-  },
-  "T+20": {
-   "conviction_holding": {
-    "ci95": [
-     -0.016,
-     0.077
-    ],
-    "ic": 0.027,
-    "n": 1760,
-    "usable": true
-   },
-   "drawdown_sweetspot": {
-    "ci95": [
-     -0.026,
-     0.05
-    ],
-    "ic": 0.01,
-    "n": 2532,
-    "usable": true
-   },
-   "oversold_positioning": {
-    "ci95": [
-     -0.043,
-     0.049
-    ],
-    "ic": 0.003,
-    "n": 2532,
-    "usable": true
-   },
-   "quality_composite": {
-    "ci95": [
-     0.002,
-     0.081
-    ],
-    "ic": 0.043,
-    "n": 2532,
-    "usable": true
-   },
-   "valuation_compression": {
-    "ci95": [
-     0.023,
-     0.105
+     0.104
     ],
     "ic": 0.06,
-    "n": 2271,
-    "usable": true
-   },
-   "volume_capitulation": {
-    "ci95": [
-     -0.012,
-     0.062
-    ],
-    "ic": 0.026,
-    "n": 2532,
-    "usable": true
-   }
-  },
-  "T+5": {
-   "conviction_holding": {
-    "ci95": [
-     -0.04,
-     0.053
-    ],
-    "ic": 0.005,
-    "n": 1882,
+    "n": 1811,
     "usable": true
    },
    "drawdown_sweetspot": {
@@ -404,57 +292,725 @@
      -0.056,
      0.027
     ],
-    "ic": -0.014,
-    "n": 2654,
+    "ic": -0.015,
+    "n": 2460,
     "usable": true
    },
    "oversold_positioning": {
     "ci95": [
-     -0.054,
-     0.018
+     -0.052,
+     0.027
     ],
     "ic": -0.018,
-    "n": 2654,
+    "n": 2460,
     "usable": true
    },
    "quality_composite": {
     "ci95": [
-     -0.01,
-     0.064
+     -0.002,
+     0.075
     ],
-    "ic": 0.025,
-    "n": 2654,
+    "ic": 0.039,
+    "n": 2460,
     "usable": true
    },
    "valuation_compression": {
     "ci95": [
-     -0.028,
-     0.061
+     0.019,
+     0.099
     ],
-    "ic": 0.023,
-    "n": 2379,
+    "ic": 0.06,
+    "n": 2203,
     "usable": true
    },
    "volume_capitulation": {
     "ci95": [
-     -0.009,
-     0.069
+     0.027,
+     0.1
     ],
-    "ic": 0.029,
-    "n": 2654,
+    "ic": 0.062,
+    "n": 2460,
     "usable": true
+   }
+  },
+  "T+20": {
+   "conviction_holding": {
+    "ci95": [
+     -0.022,
+     0.063
+    ],
+    "ic": 0.019,
+    "n": 1689,
+    "usable": true
+   },
+   "drawdown_sweetspot": {
+    "ci95": [
+     -0.038,
+     0.049
+    ],
+    "ic": 0.008,
+    "n": 2338,
+    "usable": true
+   },
+   "oversold_positioning": {
+    "ci95": [
+     -0.036,
+     0.041
+    ],
+    "ic": 0.001,
+    "n": 2338,
+    "usable": true
+   },
+   "quality_composite": {
+    "ci95": [
+     0.001,
+     0.09
+    ],
+    "ic": 0.041,
+    "n": 2338,
+    "usable": true
+   },
+   "valuation_compression": {
+    "ci95": [
+     0.006,
+     0.097
+    ],
+    "ic": 0.055,
+    "n": 2095,
+    "usable": true
+   },
+   "volume_capitulation": {
+    "ci95": [
+     -0.016,
+     0.065
+    ],
+    "ic": 0.026,
+    "n": 2338,
+    "usable": true
+   }
+  },
+  "T+5": {
+   "conviction_holding": {
+    "ci95": [
+     -0.045,
+     0.045
+    ],
+    "ic": -0.003,
+    "n": 1936,
+    "usable": true
+   },
+   "drawdown_sweetspot": {
+    "ci95": [
+     -0.061,
+     0.02
+    ],
+    "ic": -0.02,
+    "n": 2585,
+    "usable": true
+   },
+   "oversold_positioning": {
+    "ci95": [
+     -0.053,
+     0.019
+    ],
+    "ic": -0.018,
+    "n": 2585,
+    "usable": true
+   },
+   "quality_composite": {
+    "ci95": [
+     -0.035,
+     0.047
+    ],
+    "ic": 0.004,
+    "n": 2585,
+    "usable": true
+   },
+   "valuation_compression": {
+    "ci95": [
+     -0.036,
+     0.046
+    ],
+    "ic": 0.007,
+    "n": 2310,
+    "usable": true
+   },
+   "volume_capitulation": {
+    "ci95": [
+     -0.017,
+     0.058
+    ],
+    "ic": 0.022,
+    "n": 2585,
+    "usable": true
+   }
+  }
+ },
+ "subscore_ic_by_regime": {
+  "neutral": {
+   "T+10": {
+    "conviction_holding": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "drawdown_sweetspot": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "oversold_positioning": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "quality_composite": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "valuation_compression": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "volume_capitulation": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    }
+   },
+   "T+20": {
+    "conviction_holding": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "drawdown_sweetspot": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "oversold_positioning": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "quality_composite": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "valuation_compression": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "volume_capitulation": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    }
+   },
+   "T+5": {
+    "conviction_holding": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "drawdown_sweetspot": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "oversold_positioning": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "quality_composite": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "valuation_compression": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "volume_capitulation": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    }
+   }
+  },
+  "risk_off": {
+   "T+10": {
+    "conviction_holding": {
+     "ci95": [
+      0.025,
+      0.113
+     ],
+     "ic": 0.07,
+     "n": 1689,
+     "usable": true
+    },
+    "drawdown_sweetspot": {
+     "ci95": [
+      -0.05,
+      0.031
+     ],
+     "ic": -0.009,
+     "n": 2338,
+     "usable": true
+    },
+    "oversold_positioning": {
+     "ci95": [
+      -0.042,
+      0.035
+     ],
+     "ic": -0.008,
+     "n": 2338,
+     "usable": true
+    },
+    "quality_composite": {
+     "ci95": [
+      -0.002,
+      0.083
+     ],
+     "ic": 0.039,
+     "n": 2338,
+     "usable": true
+    },
+    "valuation_compression": {
+     "ci95": [
+      0.026,
+      0.113
+     ],
+     "ic": 0.068,
+     "n": 2095,
+     "usable": true
+    },
+    "volume_capitulation": {
+     "ci95": [
+      0.018,
+      0.098
+     ],
+     "ic": 0.056,
+     "n": 2338,
+     "usable": true
+    }
+   },
+   "T+20": {
+    "conviction_holding": {
+     "ci95": [
+      -0.022,
+      0.063
+     ],
+     "ic": 0.019,
+     "n": 1689,
+     "usable": true
+    },
+    "drawdown_sweetspot": {
+     "ci95": [
+      -0.038,
+      0.049
+     ],
+     "ic": 0.008,
+     "n": 2338,
+     "usable": true
+    },
+    "oversold_positioning": {
+     "ci95": [
+      -0.036,
+      0.041
+     ],
+     "ic": 0.001,
+     "n": 2338,
+     "usable": true
+    },
+    "quality_composite": {
+     "ci95": [
+      0.001,
+      0.09
+     ],
+     "ic": 0.041,
+     "n": 2338,
+     "usable": true
+    },
+    "valuation_compression": {
+     "ci95": [
+      0.006,
+      0.097
+     ],
+     "ic": 0.055,
+     "n": 2095,
+     "usable": true
+    },
+    "volume_capitulation": {
+     "ci95": [
+      -0.016,
+      0.065
+     ],
+     "ic": 0.026,
+     "n": 2338,
+     "usable": true
+    }
+   },
+   "T+5": {
+    "conviction_holding": {
+     "ci95": [
+      -0.05,
+      0.047
+     ],
+     "ic": -0.0,
+     "n": 1689,
+     "usable": true
+    },
+    "drawdown_sweetspot": {
+     "ci95": [
+      -0.054,
+      0.029
+     ],
+     "ic": -0.015,
+     "n": 2338,
+     "usable": true
+    },
+    "oversold_positioning": {
+     "ci95": [
+      -0.038,
+      0.043
+     ],
+     "ic": 0.003,
+     "n": 2338,
+     "usable": true
+    },
+    "quality_composite": {
+     "ci95": [
+      -0.036,
+      0.056
+     ],
+     "ic": 0.013,
+     "n": 2338,
+     "usable": true
+    },
+    "valuation_compression": {
+     "ci95": [
+      -0.037,
+      0.054
+     ],
+     "ic": 0.011,
+     "n": 2095,
+     "usable": true
+    },
+    "volume_capitulation": {
+     "ci95": [
+      -0.007,
+      0.072
+     ],
+     "ic": 0.035,
+     "n": 2338,
+     "usable": true
+    }
+   }
+  },
+  "risk_on": {
+   "T+10": {
+    "conviction_holding": {
+     "ci95": [
+      -0.324,
+      0.065
+     ],
+     "ic": -0.155,
+     "n": 122,
+     "usable": true
+    },
+    "drawdown_sweetspot": {
+     "ci95": [
+      -0.293,
+      0.047
+     ],
+     "ic": -0.131,
+     "n": 122,
+     "usable": true
+    },
+    "oversold_positioning": {
+     "ci95": [
+      -0.441,
+      -0.095
+     ],
+     "ic": -0.262,
+     "n": 122,
+     "usable": true
+    },
+    "quality_composite": {
+     "ci95": [
+      -0.221,
+      0.199
+     ],
+     "ic": 0.022,
+     "n": 122,
+     "usable": true
+    },
+    "valuation_compression": {
+     "ci95": [
+      -0.224,
+      0.147
+     ],
+     "ic": -0.032,
+     "n": 108,
+     "usable": true
+    },
+    "volume_capitulation": {
+     "ci95": [
+      -0.176,
+      0.168
+     ],
+     "ic": 0.006,
+     "n": 122,
+     "usable": true
+    }
+   },
+   "T+20": {
+    "conviction_holding": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "drawdown_sweetspot": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "oversold_positioning": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "quality_composite": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "valuation_compression": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    },
+    "volume_capitulation": {
+     "ci95": null,
+     "ic": null,
+     "n": 0,
+     "usable": false
+    }
+   },
+   "T+5": {
+    "conviction_holding": {
+     "ci95": [
+      -0.153,
+      0.113
+     ],
+     "ic": -0.018,
+     "n": 247,
+     "usable": true
+    },
+    "drawdown_sweetspot": {
+     "ci95": [
+      -0.2,
+      0.032
+     ],
+     "ic": -0.083,
+     "n": 247,
+     "usable": true
+    },
+    "oversold_positioning": {
+     "ci95": [
+      -0.348,
+      -0.105
+     ],
+     "ic": -0.229,
+     "n": 247,
+     "usable": true
+    },
+    "quality_composite": {
+     "ci95": [
+      -0.17,
+      0.089
+     ],
+     "ic": -0.041,
+     "n": 247,
+     "usable": true
+    },
+    "valuation_compression": {
+     "ci95": [
+      -0.15,
+      0.115
+     ],
+     "ic": -0.023,
+     "n": 215,
+     "usable": true
+    },
+    "volume_capitulation": {
+     "ci95": [
+      -0.301,
+      -0.076
+     ],
+     "ic": -0.191,
+     "n": 247,
+     "usable": true
+    }
+   }
+  }
+ },
+ "subscore_ic_cross_sectional": {
+  "T+10": {
+   "conviction_holding": {
+    "dates": 24,
+    "mean_ic": 0.013,
+    "pos_pct": 0.625,
+    "t_stat": 0.37
+   },
+   "drawdown_sweetspot": {
+    "dates": 46,
+    "mean_ic": -0.023,
+    "pos_pct": 0.457,
+    "t_stat": -0.94
+   },
+   "oversold_positioning": {
+    "dates": 46,
+    "mean_ic": -0.08,
+    "pos_pct": 0.391,
+    "t_stat": -2.63
+   },
+   "quality_composite": {
+    "dates": 46,
+    "mean_ic": 0.04,
+    "pos_pct": 0.652,
+    "t_stat": 1.83
+   },
+   "valuation_compression": {
+    "dates": 41,
+    "mean_ic": 0.029,
+    "pos_pct": 0.561,
+    "t_stat": 1.16
+   },
+   "volume_capitulation": {
+    "dates": 46,
+    "mean_ic": 0.111,
+    "pos_pct": 0.783,
+    "t_stat": 4.3
+   }
+  },
+  "T+20": {
+   "conviction_holding": {
+    "dates": 19,
+    "mean_ic": -0.016,
+    "pos_pct": 0.421,
+    "t_stat": -0.91
+   },
+   "drawdown_sweetspot": {
+    "dates": 37,
+    "mean_ic": -0.01,
+    "pos_pct": 0.486,
+    "t_stat": -0.48
+   },
+   "oversold_positioning": {
+    "dates": 37,
+    "mean_ic": 0.0,
+    "pos_pct": 0.432,
+    "t_stat": 0.01
+   },
+   "quality_composite": {
+    "dates": 37,
+    "mean_ic": 0.045,
+    "pos_pct": 0.73,
+    "t_stat": 2.36
+   },
+   "valuation_compression": {
+    "dates": 37,
+    "mean_ic": 0.059,
+    "pos_pct": 0.568,
+    "t_stat": 2.4
+   },
+   "volume_capitulation": {
+    "dates": 37,
+    "mean_ic": 0.096,
+    "pos_pct": 0.892,
+    "t_stat": 6.21
+   }
+  },
+  "T+5": {
+   "conviction_holding": {
+    "dates": 30,
+    "mean_ic": 0.015,
+    "pos_pct": 0.533,
+    "t_stat": 0.42
+   },
+   "drawdown_sweetspot": {
+    "dates": 52,
+    "mean_ic": -0.073,
+    "pos_pct": 0.423,
+    "t_stat": -2.43
+   },
+   "oversold_positioning": {
+    "dates": 52,
+    "mean_ic": -0.089,
+    "pos_pct": 0.442,
+    "t_stat": -2.61
+   },
+   "quality_composite": {
+    "dates": 52,
+    "mean_ic": 0.018,
+    "pos_pct": 0.538,
+    "t_stat": 0.7
+   },
+   "valuation_compression": {
+    "dates": 47,
+    "mean_ic": -0.028,
+    "pos_pct": 0.489,
+    "t_stat": -1.03
+   },
+   "volume_capitulation": {
+    "dates": 52,
+    "mean_ic": 0.063,
+    "pos_pct": 0.692,
+    "t_stat": 2.83
    }
   }
  },
  "top_band_lift": {
   "T+10": {
-   "ic_proportional": -0.45
+   "ic_proportional": -0.27
   },
   "T+20": {
-   "ic_proportional": -1.46
+   "ic_proportional": -1.13
   },
   "T+5": {
-   "ic_proportional": 0.06
+   "ic_proportional": 0.2
   }
  }
 }
