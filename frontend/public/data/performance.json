@@ -1,67 +1,67 @@
 {
-  "generated_at": "2026-12-12T19:21:00.527167+00:00",
+  "generated_at": "2026-12-19T09:54:32.890548+00:00",
   "retention_days": 90,
   "windows": {
     "T+5": {
       "buckets": {
         "74+": {
-          "n": 406,
-          "median": -1.09,
-          "q1": -2.93,
-          "q3": 1.85,
-          "mean": -0.98,
-          "hit_rate": 0.392,
+          "n": 352,
+          "median": -1.35,
+          "q1": -3.1,
+          "q3": 1.36,
+          "mean": -1.37,
+          "hit_rate": 0.347,
           "ci95": {
-            "low": -1.39,
-            "high": -0.53
+            "low": -1.84,
+            "high": -0.89
           }
         },
         "70-74": {
-          "n": 160,
-          "median": -0.83,
-          "q1": -2.79,
-          "q3": 2.4,
-          "mean": -0.42,
-          "hit_rate": 0.425,
+          "n": 144,
+          "median": -1.02,
+          "q1": -3.0,
+          "q3": 2.21,
+          "mean": -0.62,
+          "hit_rate": 0.41,
           "ci95": {
-            "low": -1.06,
-            "high": 0.17
+            "low": -1.27,
+            "high": 0.01
           }
         },
         "64-70": {
-          "n": 337,
-          "median": -0.64,
-          "q1": -2.47,
-          "q3": 1.42,
-          "mean": -0.51,
-          "hit_rate": 0.407,
+          "n": 304,
+          "median": -0.65,
+          "q1": -2.52,
+          "q3": 1.41,
+          "mean": -0.57,
+          "hit_rate": 0.408,
           "ci95": {
-            "low": -0.9,
-            "high": -0.14
+            "low": -0.96,
+            "high": -0.13
           }
         },
         "53-64": {
-          "n": 736,
-          "median": -0.22,
-          "q1": -2.42,
-          "q3": 1.63,
-          "mean": -0.37,
-          "hit_rate": 0.459,
+          "n": 643,
+          "median": -0.39,
+          "q1": -2.78,
+          "q3": 1.38,
+          "mean": -0.58,
+          "hit_rate": 0.442,
           "ci95": {
-            "low": -0.64,
-            "high": -0.08
+            "low": -0.87,
+            "high": -0.25
           }
         },
         "<53": {
-          "n": 704,
-          "median": -0.46,
-          "q1": -2.88,
-          "q3": 1.99,
-          "mean": -0.38,
-          "hit_rate": 0.445,
+          "n": 611,
+          "median": -0.79,
+          "q1": -3.38,
+          "q3": 1.53,
+          "mean": -0.7,
+          "hit_rate": 0.398,
           "ci95": {
-            "low": -0.67,
-            "high": -0.05
+            "low": -1.03,
+            "high": -0.35
           }
         },
         "unknown": {
@@ -95,15 +95,348 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 392,
-            "median": -1.02,
-            "q1": -2.88,
-            "q3": 1.87,
-            "mean": -0.89,
-            "hit_rate": 0.398,
+            "n": 338,
+            "median": -1.3,
+            "q1": -3.05,
+            "q3": 1.46,
+            "mean": -1.28,
+            "hit_rate": 0.352,
             "ci95": {
-              "low": -1.33,
-              "high": -0.44
+              "low": -1.76,
+              "high": -0.8
+            }
+          },
+          "unknown": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "70-74": {
+          "risk_on": {
+            "n": 13,
+            "median": -2.1,
+            "q1": -4.23,
+            "q3": -0.31,
+            "mean": -2.05,
+            "hit_rate": 0.231,
+            "ci95": null
+          },
+          "neutral": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "risk_off": {
+            "n": 131,
+            "median": -0.96,
+            "q1": -2.8,
+            "q3": 2.29,
+            "mean": -0.47,
+            "hit_rate": 0.427,
+            "ci95": {
+              "low": -1.11,
+              "high": 0.2
+            }
+          },
+          "unknown": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "64-70": {
+          "risk_on": {
+            "n": 42,
+            "median": -0.65,
+            "q1": -2.35,
+            "q3": 1.3,
+            "mean": 0.13,
+            "hit_rate": 0.452,
+            "ci95": {
+              "low": -0.85,
+              "high": 1.2
+            }
+          },
+          "neutral": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "risk_off": {
+            "n": 262,
+            "median": -0.64,
+            "q1": -2.58,
+            "q3": 1.57,
+            "mean": -0.68,
+            "hit_rate": 0.401,
+            "ci95": {
+              "low": -1.1,
+              "high": -0.23
+            }
+          },
+          "unknown": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "53-64": {
+          "risk_on": {
+            "n": 93,
+            "median": 1.21,
+            "q1": -0.99,
+            "q3": 3.96,
+            "mean": 1.58,
+            "hit_rate": 0.613,
+            "ci95": {
+              "low": 0.67,
+              "high": 2.5
+            }
+          },
+          "neutral": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "risk_off": {
+            "n": 550,
+            "median": -0.69,
+            "q1": -3.12,
+            "q3": 1.16,
+            "mean": -0.95,
+            "hit_rate": 0.413,
+            "ci95": {
+              "low": -1.24,
+              "high": -0.61
+            }
+          },
+          "unknown": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "<53": {
+          "risk_on": {
+            "n": 188,
+            "median": -0.23,
+            "q1": -2.37,
+            "q3": 2.74,
+            "mean": 0.23,
+            "hit_rate": 0.468,
+            "ci95": {
+              "low": -0.3,
+              "high": 0.82
+            }
+          },
+          "neutral": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "risk_off": {
+            "n": 423,
+            "median": -1.33,
+            "q1": -3.91,
+            "q3": 1.1,
+            "mean": -1.11,
+            "hit_rate": 0.366,
+            "ci95": {
+              "low": -1.52,
+              "high": -0.65
+            }
+          },
+          "unknown": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "unknown": {
+          "risk_on": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "neutral": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "risk_off": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "unknown": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        }
+      },
+      "trackable_count": 2054,
+      "untrackable_count": 0,
+      "window_not_closed_count": 34,
+      "reasons": {
+        "window_not_closed": 34
+      }
+    },
+    "T+10": {
+      "buckets": {
+        "74+": {
+          "n": 352,
+          "median": -2.54,
+          "q1": -5.65,
+          "q3": 0.97,
+          "mean": -2.65,
+          "hit_rate": 0.304,
+          "ci95": {
+            "low": -3.33,
+            "high": -1.87
+          }
+        },
+        "70-74": {
+          "n": 143,
+          "median": -1.76,
+          "q1": -4.87,
+          "q3": 1.1,
+          "mean": -1.68,
+          "hit_rate": 0.371,
+          "ci95": {
+            "low": -2.65,
+            "high": -0.72
+          }
+        },
+        "64-70": {
+          "n": 303,
+          "median": -2.06,
+          "q1": -5.53,
+          "q3": 1.33,
+          "mean": -2.11,
+          "hit_rate": 0.347,
+          "ci95": {
+            "low": -2.66,
+            "high": -1.49
+          }
+        },
+        "53-64": {
+          "n": 637,
+          "median": -2.01,
+          "q1": -5.47,
+          "q3": 0.68,
+          "mean": -2.39,
+          "hit_rate": 0.305,
+          "ci95": {
+            "low": -2.82,
+            "high": -1.89
+          }
+        },
+        "<53": {
+          "n": 593,
+          "median": -1.66,
+          "q1": -5.47,
+          "q3": 2.15,
+          "mean": -1.58,
+          "hit_rate": 0.364,
+          "ci95": {
+            "low": -2.09,
+            "high": -1.01
+          }
+        },
+        "unknown": {
+          "n": 0,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "mean": null,
+          "hit_rate": null,
+          "ci95": null
+        }
+      },
+      "by_regime_buckets": {
+        "74+": {
+          "risk_on": {
+            "n": 14,
+            "median": -3.21,
+            "q1": -9.02,
+            "q3": 0.32,
+            "mean": -3.82,
+            "hit_rate": 0.286,
+            "ci95": null
+          },
+          "neutral": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          },
+          "risk_off": {
+            "n": 338,
+            "median": -2.51,
+            "q1": -5.61,
+            "q3": 0.92,
+            "mean": -2.6,
+            "hit_rate": 0.305,
+            "ci95": {
+              "low": -3.32,
+              "high": -1.8
             }
           },
           "unknown": {
@@ -119,11 +452,11 @@
         "70-74": {
           "risk_on": {
             "n": 12,
-            "median": -1.85,
-            "q1": -4.23,
-            "q3": 0.09,
-            "mean": -1.44,
-            "hit_rate": 0.25,
+            "median": -1.82,
+            "q1": -5.31,
+            "q3": -0.31,
+            "mean": -1.96,
+            "hit_rate": 0.167,
             "ci95": null
           },
           "neutral": {
@@ -136,15 +469,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 148,
-            "median": -0.66,
-            "q1": -2.63,
-            "q3": 2.43,
-            "mean": -0.34,
-            "hit_rate": 0.439,
+            "n": 131,
+            "median": -1.76,
+            "q1": -4.79,
+            "q3": 1.17,
+            "mean": -1.66,
+            "hit_rate": 0.389,
             "ci95": {
-              "low": -0.96,
-              "high": 0.33
+              "low": -2.66,
+              "high": -0.66
             }
           },
           "unknown": {
@@ -160,14 +493,14 @@
         "64-70": {
           "risk_on": {
             "n": 41,
-            "median": -0.65,
-            "q1": -2.35,
-            "q3": 1.17,
-            "mean": 0.01,
-            "hit_rate": 0.439,
+            "median": -1.87,
+            "q1": -2.74,
+            "q3": 1.06,
+            "mean": -1.25,
+            "hit_rate": 0.366,
             "ci95": {
-              "low": -0.96,
-              "high": 1.09
+              "low": -2.5,
+              "high": -0.02
             }
           },
           "neutral": {
@@ -180,15 +513,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 296,
-            "median": -0.63,
-            "q1": -2.47,
-            "q3": 1.51,
-            "mean": -0.59,
-            "hit_rate": 0.402,
+            "n": 262,
+            "median": -2.17,
+            "q1": -6.04,
+            "q3": 1.36,
+            "mean": -2.24,
+            "hit_rate": 0.344,
             "ci95": {
-              "low": -1.0,
-              "high": -0.14
+              "low": -2.9,
+              "high": -1.55
             }
           },
           "unknown": {
@@ -204,14 +537,14 @@
         "53-64": {
           "risk_on": {
             "n": 87,
-            "median": 1.21,
-            "q1": -1.04,
-            "q3": 4.03,
-            "mean": 1.6,
-            "hit_rate": 0.621,
+            "median": 0.55,
+            "q1": -1.19,
+            "q3": 4.13,
+            "mean": 1.23,
+            "hit_rate": 0.529,
             "ci95": {
-              "low": 0.69,
-              "high": 2.45
+              "low": 0.41,
+              "high": 2.02
             }
           },
           "neutral": {
@@ -224,15 +557,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 649,
-            "median": -0.31,
-            "q1": -2.71,
-            "q3": 1.34,
-            "mean": -0.63,
-            "hit_rate": 0.438,
+            "n": 550,
+            "median": -2.51,
+            "q1": -5.82,
+            "q3": 0.27,
+            "mean": -2.97,
+            "hit_rate": 0.269,
             "ci95": {
-              "low": -0.93,
-              "high": -0.31
+              "low": -3.39,
+              "high": -2.47
             }
           },
           "unknown": {
@@ -248,14 +581,14 @@
         "<53": {
           "risk_on": {
             "n": 170,
-            "median": -0.08,
-            "q1": -1.98,
-            "q3": 2.9,
-            "mean": 0.46,
-            "hit_rate": 0.488,
+            "median": 0.56,
+            "q1": -2.51,
+            "q3": 4.52,
+            "mean": 1.12,
+            "hit_rate": 0.518,
             "ci95": {
-              "low": -0.12,
-              "high": 1.12
+              "low": 0.38,
+              "high": 1.96
             }
           },
           "neutral": {
@@ -268,15 +601,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 534,
-            "median": -0.53,
-            "q1": -3.11,
-            "q3": 1.62,
-            "mean": -0.65,
-            "hit_rate": 0.431,
+            "n": 423,
+            "median": -3.0,
+            "q1": -6.72,
+            "q3": 1.22,
+            "mean": -2.67,
+            "hit_rate": 0.303,
             "ci95": {
-              "low": -0.98,
-              "high": -0.31
+              "low": -3.28,
+              "high": -2.03
             }
           },
           "unknown": {
@@ -328,406 +661,73 @@
           }
         }
       },
-      "trackable_count": 2343,
+      "trackable_count": 2028,
       "untrackable_count": 0,
-      "window_not_closed_count": 26,
+      "window_not_closed_count": 60,
       "reasons": {
-        "window_not_closed": 26
-      }
-    },
-    "T+10": {
-      "buckets": {
-        "74+": {
-          "n": 402,
-          "median": -1.96,
-          "q1": -4.94,
-          "q3": 1.63,
-          "mean": -2.03,
-          "hit_rate": 0.353,
-          "ci95": {
-            "low": -2.69,
-            "high": -1.37
-          }
-        },
-        "70-74": {
-          "n": 158,
-          "median": -1.75,
-          "q1": -4.64,
-          "q3": 1.44,
-          "mean": -1.6,
-          "hit_rate": 0.38,
-          "ci95": {
-            "low": -2.47,
-            "high": -0.69
-          }
-        },
-        "64-70": {
-          "n": 332,
-          "median": -1.87,
-          "q1": -5.11,
-          "q3": 1.31,
-          "mean": -1.98,
-          "hit_rate": 0.346,
-          "ci95": {
-            "low": -2.55,
-            "high": -1.38
-          }
-        },
-        "53-64": {
-          "n": 727,
-          "median": -1.54,
-          "q1": -5.08,
-          "q3": 0.85,
-          "mean": -2.1,
-          "hit_rate": 0.333,
-          "ci95": {
-            "low": -2.48,
-            "high": -1.64
-          }
-        },
-        "<53": {
-          "n": 647,
-          "median": -1.38,
-          "q1": -5.2,
-          "q3": 2.42,
-          "mean": -1.4,
-          "hit_rate": 0.377,
-          "ci95": {
-            "low": -1.86,
-            "high": -0.88
-          }
-        },
-        "unknown": {
-          "n": 0,
-          "median": null,
-          "q1": null,
-          "q3": null,
-          "mean": null,
-          "hit_rate": null,
-          "ci95": null
-        }
-      },
-      "by_regime_buckets": {
-        "74+": {
-          "risk_on": {
-            "n": 10,
-            "median": -2.09,
-            "q1": -3.39,
-            "q3": 1.96,
-            "mean": -1.04,
-            "hit_rate": 0.4,
-            "ci95": null
-          },
-          "neutral": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "risk_off": {
-            "n": 392,
-            "median": -1.86,
-            "q1": -4.95,
-            "q3": 1.63,
-            "mean": -2.06,
-            "hit_rate": 0.352,
-            "ci95": {
-              "low": -2.67,
-              "high": -1.33
-            }
-          },
-          "unknown": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          }
-        },
-        "70-74": {
-          "risk_on": {
-            "n": 10,
-            "median": -3.29,
-            "q1": -5.31,
-            "q3": -1.29,
-            "mean": -3.35,
-            "hit_rate": 0.0,
-            "ci95": null
-          },
-          "neutral": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "risk_off": {
-            "n": 148,
-            "median": -1.74,
-            "q1": -4.29,
-            "q3": 1.54,
-            "mean": -1.48,
-            "hit_rate": 0.405,
-            "ci95": {
-              "low": -2.41,
-              "high": -0.53
-            }
-          },
-          "unknown": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          }
-        },
-        "64-70": {
-          "risk_on": {
-            "n": 36,
-            "median": -1.87,
-            "q1": -2.8,
-            "q3": 1.07,
-            "mean": -1.14,
-            "hit_rate": 0.333,
-            "ci95": {
-              "low": -2.38,
-              "high": 0.09
-            }
-          },
-          "neutral": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "risk_off": {
-            "n": 296,
-            "median": -1.84,
-            "q1": -5.64,
-            "q3": 1.31,
-            "mean": -2.09,
-            "hit_rate": 0.348,
-            "ci95": {
-              "low": -2.7,
-              "high": -1.43
-            }
-          },
-          "unknown": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          }
-        },
-        "53-64": {
-          "risk_on": {
-            "n": 78,
-            "median": 0.91,
-            "q1": -1.19,
-            "q3": 4.49,
-            "mean": 1.36,
-            "hit_rate": 0.551,
-            "ci95": {
-              "low": 0.48,
-              "high": 2.3
-            }
-          },
-          "neutral": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "risk_off": {
-            "n": 649,
-            "median": -2.09,
-            "q1": -5.47,
-            "q3": 0.51,
-            "mean": -2.51,
-            "hit_rate": 0.307,
-            "ci95": {
-              "low": -2.95,
-              "high": -2.04
-            }
-          },
-          "unknown": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          }
-        },
-        "<53": {
-          "risk_on": {
-            "n": 113,
-            "median": 0.87,
-            "q1": -2.35,
-            "q3": 5.05,
-            "mean": 1.68,
-            "hit_rate": 0.54,
-            "ci95": {
-              "low": 0.7,
-              "high": 2.64
-            }
-          },
-          "neutral": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "risk_off": {
-            "n": 534,
-            "median": -1.83,
-            "q1": -5.74,
-            "q3": 1.95,
-            "mean": -2.05,
-            "hit_rate": 0.343,
-            "ci95": {
-              "low": -2.56,
-              "high": -1.54
-            }
-          },
-          "unknown": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          }
-        },
-        "unknown": {
-          "risk_on": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "neutral": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "risk_off": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          },
-          "unknown": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
-            "ci95": null
-          }
-        }
-      },
-      "trackable_count": 2266,
-      "untrackable_count": 0,
-      "window_not_closed_count": 103,
-      "reasons": {
-        "window_not_closed": 103
+        "window_not_closed": 60
       }
     },
     "T+20": {
       "buckets": {
         "74+": {
-          "n": 393,
-          "median": -4.97,
-          "q1": -10.08,
-          "q3": -0.32,
-          "mean": -5.23,
-          "hit_rate": 0.237,
+          "n": 343,
+          "median": -5.96,
+          "q1": -10.59,
+          "q3": -0.58,
+          "mean": -5.77,
+          "hit_rate": 0.227,
           "ci95": {
-            "low": -6.16,
-            "high": -4.29
+            "low": -6.72,
+            "high": -4.71
           }
         },
         "70-74": {
-          "n": 152,
-          "median": -5.13,
-          "q1": -8.85,
-          "q3": -0.16,
-          "mean": -4.99,
-          "hit_rate": 0.237,
+          "n": 138,
+          "median": -6.08,
+          "q1": -9.23,
+          "q3": -0.8,
+          "mean": -5.71,
+          "hit_rate": 0.196,
           "ci95": {
-            "low": -6.46,
-            "high": -3.47
+            "low": -7.19,
+            "high": -4.09
           }
         },
         "64-70": {
-          "n": 306,
-          "median": -4.07,
-          "q1": -8.98,
-          "q3": 0.98,
-          "mean": -4.11,
-          "hit_rate": 0.294,
+          "n": 280,
+          "median": -4.74,
+          "q1": -9.43,
+          "q3": 0.29,
+          "mean": -4.69,
+          "hit_rate": 0.257,
           "ci95": {
-            "low": -5.11,
-            "high": -3.14
+            "low": -5.68,
+            "high": -3.61
           }
         },
         "53-64": {
-          "n": 667,
-          "median": -4.26,
-          "q1": -10.72,
-          "q3": 0.77,
-          "mean": -4.79,
-          "hit_rate": 0.28,
+          "n": 584,
+          "median": -5.11,
+          "q1": -11.29,
+          "q3": 0.53,
+          "mean": -5.35,
+          "hit_rate": 0.262,
           "ci95": {
-            "low": -5.42,
-            "high": -4.07
+            "low": -6.06,
+            "high": -4.61
           }
         },
         "<53": {
-          "n": 555,
-          "median": -4.92,
-          "q1": -10.52,
-          "q3": 0.45,
-          "mean": -4.54,
-          "hit_rate": 0.265,
+          "n": 481,
+          "median": -5.51,
+          "q1": -11.25,
+          "q3": 0.25,
+          "mean": -4.87,
+          "hit_rate": 0.26,
           "ci95": {
-            "low": -5.3,
-            "high": -3.72
+            "low": -5.68,
+            "high": -4.0
           }
         },
         "unknown": {
@@ -743,12 +743,12 @@
       "by_regime_buckets": {
         "74+": {
           "risk_on": {
-            "n": 1,
+            "n": 5,
             "median": -6.04,
-            "q1": -6.04,
-            "q3": -6.04,
-            "mean": -6.04,
-            "hit_rate": 0.0,
+            "q1": -7.22,
+            "q3": -4.65,
+            "mean": -3.07,
+            "hit_rate": 0.2,
             "ci95": null
           },
           "neutral": {
@@ -761,15 +761,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 392,
-            "median": -4.96,
-            "q1": -10.09,
-            "q3": -0.31,
-            "mean": -5.23,
-            "hit_rate": 0.237,
+            "n": 338,
+            "median": -5.95,
+            "q1": -10.82,
+            "q3": -0.57,
+            "mean": -5.81,
+            "hit_rate": 0.228,
             "ci95": {
-              "low": -6.05,
-              "high": -4.27
+              "low": -6.85,
+              "high": -4.72
             }
           },
           "unknown": {
@@ -784,11 +784,11 @@
         },
         "70-74": {
           "risk_on": {
-            "n": 4,
-            "median": -6.09,
-            "q1": -6.76,
-            "q3": -5.92,
-            "mean": -6.59,
+            "n": 7,
+            "median": -6.07,
+            "q1": -6.09,
+            "q3": -5.23,
+            "mean": -5.8,
             "hit_rate": 0.0,
             "ci95": null
           },
@@ -802,15 +802,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 148,
-            "median": -4.94,
-            "q1": -8.94,
-            "q3": -0.12,
-            "mean": -4.95,
-            "hit_rate": 0.243,
+            "n": 131,
+            "median": -6.09,
+            "q1": -9.64,
+            "q3": -0.59,
+            "mean": -5.7,
+            "hit_rate": 0.206,
             "ci95": {
-              "low": -6.47,
-              "high": -3.37
+              "low": -7.16,
+              "high": -4.11
             }
           },
           "unknown": {
@@ -825,12 +825,12 @@
         },
         "64-70": {
           "risk_on": {
-            "n": 10,
-            "median": -4.91,
-            "q1": -5.42,
-            "q3": 10.11,
-            "mean": 0.61,
-            "hit_rate": 0.4,
+            "n": 18,
+            "median": -3.09,
+            "q1": -5.32,
+            "q3": 1.95,
+            "mean": -0.53,
+            "hit_rate": 0.278,
             "ci95": null
           },
           "neutral": {
@@ -843,15 +843,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 296,
-            "median": -4.0,
-            "q1": -9.15,
-            "q3": 0.94,
-            "mean": -4.27,
-            "hit_rate": 0.291,
+            "n": 262,
+            "median": -4.83,
+            "q1": -9.8,
+            "q3": 0.22,
+            "mean": -4.97,
+            "hit_rate": 0.256,
             "ci95": {
-              "low": -5.26,
-              "high": -3.18
+              "low": -5.99,
+              "high": -3.9
             }
           },
           "unknown": {
@@ -866,13 +866,16 @@
         },
         "53-64": {
           "risk_on": {
-            "n": 18,
-            "median": 1.3,
-            "q1": -1.45,
-            "q3": 4.67,
-            "mean": 3.2,
-            "hit_rate": 0.667,
-            "ci95": null
+            "n": 34,
+            "median": -0.35,
+            "q1": -2.75,
+            "q3": 4.03,
+            "mean": 1.1,
+            "hit_rate": 0.5,
+            "ci95": {
+              "low": -0.91,
+              "high": 3.56
+            }
           },
           "neutral": {
             "n": 0,
@@ -884,15 +887,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 649,
-            "median": -4.51,
-            "q1": -10.91,
-            "q3": 0.59,
-            "mean": -5.01,
-            "hit_rate": 0.27,
+            "n": 550,
+            "median": -5.33,
+            "q1": -11.9,
+            "q3": -0.21,
+            "mean": -5.75,
+            "hit_rate": 0.247,
             "ci95": {
-              "low": -5.69,
-              "high": -4.3
+              "low": -6.46,
+              "high": -4.97
             }
           },
           "unknown": {
@@ -907,13 +910,16 @@
         },
         "<53": {
           "risk_on": {
-            "n": 21,
-            "median": 1.28,
-            "q1": -1.67,
-            "q3": 5.61,
-            "mean": 1.53,
-            "hit_rate": 0.667,
-            "ci95": null
+            "n": 58,
+            "median": 0.22,
+            "q1": -3.59,
+            "q3": 3.16,
+            "mean": 0.05,
+            "hit_rate": 0.534,
+            "ci95": {
+              "low": -1.13,
+              "high": 1.34
+            }
           },
           "neutral": {
             "n": 0,
@@ -925,15 +931,15 @@
             "ci95": null
           },
           "risk_off": {
-            "n": 534,
-            "median": -5.3,
-            "q1": -10.95,
-            "q3": -0.12,
-            "mean": -4.78,
-            "hit_rate": 0.249,
+            "n": 423,
+            "median": -6.57,
+            "q1": -12.07,
+            "q3": -0.62,
+            "mean": -5.55,
+            "hit_rate": 0.222,
             "ci95": {
-              "low": -5.55,
-              "high": -4.03
+              "low": -6.51,
+              "high": -4.55
             }
           },
           "unknown": {
@@ -985,26 +991,26 @@
           }
         }
       },
-      "trackable_count": 2073,
+      "trackable_count": 1826,
       "untrackable_count": 0,
-      "window_not_closed_count": 296,
+      "window_not_closed_count": 262,
       "reasons": {
-        "window_not_closed": 296
+        "window_not_closed": 262
       }
     }
   },
   "by_regime": {
     "T+5": {
       "risk_on": {
-        "n": 324,
-        "median": -0.01,
-        "q1": -2.27,
-        "q3": 2.83,
-        "mean": 0.47,
-        "hit_rate": 0.497,
+        "n": 350,
+        "median": -0.17,
+        "q1": -2.35,
+        "q3": 2.72,
+        "mean": 0.34,
+        "hit_rate": 0.486,
         "ci95": {
-          "low": 0.03,
-          "high": 0.93
+          "low": -0.06,
+          "high": 0.77
         }
       },
       "neutral": {
@@ -1017,15 +1023,15 @@
         "ci95": null
       },
       "risk_off": {
-        "n": 2019,
-        "median": -0.59,
-        "q1": -2.81,
-        "q3": 1.62,
-        "mean": -0.66,
-        "hit_rate": 0.423,
+        "n": 1704,
+        "median": -0.91,
+        "q1": -3.17,
+        "q3": 1.28,
+        "mean": -0.98,
+        "hit_rate": 0.388,
         "ci95": {
-          "low": -0.84,
-          "high": -0.5
+          "low": -1.15,
+          "high": -0.78
         }
       },
       "unknown": {
@@ -1040,15 +1046,15 @@
     },
     "T+10": {
       "risk_on": {
-        "n": 247,
-        "median": -0.04,
-        "q1": -2.46,
-        "q3": 4.11,
-        "mean": 0.85,
-        "hit_rate": 0.486,
+        "n": 324,
+        "median": -0.12,
+        "q1": -2.51,
+        "q3": 3.69,
+        "mean": 0.52,
+        "hit_rate": 0.478,
         "ci95": {
-          "low": 0.23,
-          "high": 1.51
+          "low": -0.02,
+          "high": 1.06
         }
       },
       "neutral": {
@@ -1061,15 +1067,15 @@
         "ci95": null
       },
       "risk_off": {
-        "n": 2019,
-        "median": -1.88,
-        "q1": -5.38,
-        "q3": 1.22,
-        "mean": -2.16,
-        "hit_rate": 0.338,
+        "n": 1704,
+        "median": -2.47,
+        "q1": -5.95,
+        "q3": 0.84,
+        "mean": -2.61,
+        "hit_rate": 0.305,
         "ci95": {
-          "low": -2.43,
-          "high": -1.92
+          "low": -2.9,
+          "high": -2.32
         }
       },
       "unknown": {
@@ -1084,15 +1090,15 @@
     },
     "T+20": {
       "risk_on": {
-        "n": 54,
-        "median": 0.97,
-        "q1": -3.44,
-        "q3": 4.67,
-        "mean": 1.17,
-        "hit_rate": 0.556,
+        "n": 122,
+        "median": -1.47,
+        "q1": -4.98,
+        "q3": 3.03,
+        "mean": -0.21,
+        "hit_rate": 0.443,
         "ci95": {
-          "low": -0.63,
-          "high": 3.03
+          "low": -1.27,
+          "high": 0.9
         }
       },
       "neutral": {
@@ -1105,15 +1111,15 @@
         "ci95": null
       },
       "risk_off": {
-        "n": 2019,
-        "median": -4.83,
-        "q1": -10.29,
-        "q3": 0.36,
-        "mean": -4.88,
-        "hit_rate": 0.259,
+        "n": 1704,
+        "median": -5.62,
+        "q1": -11.25,
+        "q3": -0.32,
+        "mean": -5.59,
+        "hit_rate": 0.235,
         "ci95": {
-          "low": -5.28,
-          "high": -4.53
+          "low": -6.01,
+          "high": -5.16
         }
       },
       "unknown": {
@@ -1128,266 +1134,6 @@
     }
   },
   "per_scan": [
-    {
-      "date": "2026-09-14-pm",
-      "passed_count": 61,
-      "regime": "risk_off",
-      "windows": {
-        "T+5": {
-          "n": 61,
-          "stats": {
-            "n": 61,
-            "median": 0.44,
-            "q1": -1.11,
-            "q3": 2.46,
-            "mean": 0.43,
-            "hit_rate": 0.557,
-            "ci95": {
-              "low": -0.18,
-              "high": 1.07
-            }
-          }
-        },
-        "T+10": {
-          "n": 61,
-          "stats": {
-            "n": 61,
-            "median": -0.2,
-            "q1": -2.45,
-            "q3": 1.78,
-            "mean": -0.42,
-            "hit_rate": 0.459,
-            "ci95": {
-              "low": -1.22,
-              "high": 0.38
-            }
-          }
-        },
-        "T+20": {
-          "n": 61,
-          "stats": {
-            "n": 61,
-            "median": -0.27,
-            "q1": -2.75,
-            "q3": 3.37,
-            "mean": 0.26,
-            "hit_rate": 0.475,
-            "ci95": {
-              "low": -0.96,
-              "high": 1.46
-            }
-          }
-        }
-      }
-    },
-    {
-      "date": "2026-09-15-pm",
-      "passed_count": 63,
-      "regime": "risk_off",
-      "windows": {
-        "T+5": {
-          "n": 63,
-          "stats": {
-            "n": 63,
-            "median": 1.12,
-            "q1": -0.73,
-            "q3": 3.01,
-            "mean": 1.22,
-            "hit_rate": 0.603,
-            "ci95": {
-              "low": 0.59,
-              "high": 1.87
-            }
-          }
-        },
-        "T+10": {
-          "n": 63,
-          "stats": {
-            "n": 63,
-            "median": 0.31,
-            "q1": -1.29,
-            "q3": 2.3,
-            "mean": 0.6,
-            "hit_rate": 0.556,
-            "ci95": {
-              "low": -0.23,
-              "high": 1.55
-            }
-          }
-        },
-        "T+20": {
-          "n": 63,
-          "stats": {
-            "n": 63,
-            "median": -0.51,
-            "q1": -2.33,
-            "q3": 2.86,
-            "mean": -0.26,
-            "hit_rate": 0.444,
-            "ci95": {
-              "low": -1.22,
-              "high": 0.7
-            }
-          }
-        }
-      }
-    },
-    {
-      "date": "2026-09-16-pm",
-      "passed_count": 70,
-      "regime": "risk_off",
-      "windows": {
-        "T+5": {
-          "n": 70,
-          "stats": {
-            "n": 70,
-            "median": 2.02,
-            "q1": -0.04,
-            "q3": 3.53,
-            "mean": 1.92,
-            "hit_rate": 0.743,
-            "ci95": {
-              "low": 1.32,
-              "high": 2.62
-            }
-          }
-        },
-        "T+10": {
-          "n": 70,
-          "stats": {
-            "n": 70,
-            "median": 0.88,
-            "q1": -1.12,
-            "q3": 3.98,
-            "mean": 1.59,
-            "hit_rate": 0.614,
-            "ci95": {
-              "low": 0.69,
-              "high": 2.61
-            }
-          }
-        },
-        "T+20": {
-          "n": 70,
-          "stats": {
-            "n": 70,
-            "median": -1.22,
-            "q1": -4.04,
-            "q3": 2.16,
-            "mean": -1.0,
-            "hit_rate": 0.386,
-            "ci95": {
-              "low": -2.12,
-              "high": 0.26
-            }
-          }
-        }
-      }
-    },
-    {
-      "date": "2026-09-17-pm",
-      "passed_count": 74,
-      "regime": "risk_off",
-      "windows": {
-        "T+5": {
-          "n": 74,
-          "stats": {
-            "n": 74,
-            "median": 1.03,
-            "q1": -1.04,
-            "q3": 3.56,
-            "mean": 1.45,
-            "hit_rate": 0.649,
-            "ci95": {
-              "low": 0.74,
-              "high": 2.22
-            }
-          }
-        },
-        "T+10": {
-          "n": 74,
-          "stats": {
-            "n": 74,
-            "median": 0.15,
-            "q1": -2.11,
-            "q3": 2.82,
-            "mean": 0.33,
-            "hit_rate": 0.514,
-            "ci95": {
-              "low": -0.66,
-              "high": 1.4
-            }
-          }
-        },
-        "T+20": {
-          "n": 74,
-          "stats": {
-            "n": 74,
-            "median": -2.02,
-            "q1": -5.27,
-            "q3": 1.36,
-            "mean": -1.91,
-            "hit_rate": 0.324,
-            "ci95": {
-              "low": -3.28,
-              "high": -0.39
-            }
-          }
-        }
-      }
-    },
-    {
-      "date": "2026-09-18-pm",
-      "passed_count": 47,
-      "regime": "risk_off",
-      "windows": {
-        "T+5": {
-          "n": 47,
-          "stats": {
-            "n": 47,
-            "median": -0.28,
-            "q1": -1.79,
-            "q3": 0.83,
-            "mean": -0.19,
-            "hit_rate": 0.426,
-            "ci95": {
-              "low": -0.83,
-              "high": 0.51
-            }
-          }
-        },
-        "T+10": {
-          "n": 47,
-          "stats": {
-            "n": 47,
-            "median": -0.9,
-            "q1": -3.64,
-            "q3": 0.8,
-            "mean": -1.52,
-            "hit_rate": 0.404,
-            "ci95": {
-              "low": -2.82,
-              "high": -0.23
-            }
-          }
-        },
-        "T+20": {
-          "n": 47,
-          "stats": {
-            "n": 47,
-            "median": -2.5,
-            "q1": -5.37,
-            "q3": 0.87,
-            "mean": -2.4,
-            "hit_rate": 0.298,
-            "ci95": {
-              "low": -4.23,
-              "high": -0.6
-            }
-          }
-        }
-      }
-    },
     {
       "date": "2026-09-21-pm",
       "passed_count": 38,
@@ -3329,14 +3075,14 @@
           }
         },
         "T+20": {
-          "n": 0,
+          "n": 9,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 9,
+            "median": -5.05,
+            "q1": -6.06,
+            "q3": -1.6,
+            "mean": -3.95,
+            "hit_rate": 0.111,
             "ci95": null
           }
         }
@@ -3372,14 +3118,14 @@
           }
         },
         "T+20": {
-          "n": 0,
+          "n": 10,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 10,
+            "median": -3.37,
+            "q1": -4.98,
+            "q3": -0.43,
+            "mean": -2.96,
+            "hit_rate": 0.3,
             "ci95": null
           }
         }
@@ -3415,14 +3161,14 @@
           }
         },
         "T+20": {
-          "n": 0,
+          "n": 13,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 13,
+            "median": -1.93,
+            "q1": -3.12,
+            "q3": 1.75,
+            "mean": -0.2,
+            "hit_rate": 0.462,
             "ci95": null
           }
         }
@@ -3458,14 +3204,14 @@
           }
         },
         "T+20": {
-          "n": 0,
+          "n": 18,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 18,
+            "median": -1.21,
+            "q1": -5.29,
+            "q3": 2.77,
+            "mean": 0.05,
+            "hit_rate": 0.389,
             "ci95": null
           }
         }
@@ -3501,14 +3247,14 @@
           }
         },
         "T+20": {
-          "n": 0,
+          "n": 18,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 18,
+            "median": -3.4,
+            "q1": -5.48,
+            "q3": 1.79,
+            "mean": -1.21,
+            "hit_rate": 0.389,
             "ci95": null
           }
         }
@@ -3796,14 +3542,14 @@
           }
         },
         "T+10": {
-          "n": 0,
+          "n": 16,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 16,
+            "median": 2.25,
+            "q1": 0.79,
+            "q3": 3.92,
+            "mean": 1.97,
+            "hit_rate": 0.75,
             "ci95": null
           }
         },
@@ -3839,14 +3585,14 @@
           }
         },
         "T+10": {
-          "n": 0,
+          "n": 11,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 11,
+            "median": -1.88,
+            "q1": -3.09,
+            "q3": 0.07,
+            "mean": -1.49,
+            "hit_rate": 0.273,
             "ci95": null
           }
         },
@@ -3882,14 +3628,14 @@
           }
         },
         "T+10": {
-          "n": 0,
+          "n": 17,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 17,
+            "median": -0.57,
+            "q1": -4.25,
+            "q3": 2.11,
+            "mean": -0.72,
+            "hit_rate": 0.353,
             "ci95": null
           }
         },
@@ -3925,14 +3671,14 @@
           }
         },
         "T+10": {
-          "n": 0,
+          "n": 15,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 15,
+            "median": -0.28,
+            "q1": -3.21,
+            "q3": 0.59,
+            "mean": -1.96,
+            "hit_rate": 0.4,
             "ci95": null
           }
         },
@@ -3968,14 +3714,14 @@
           }
         },
         "T+10": {
-          "n": 0,
+          "n": 18,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 18,
+            "median": -0.23,
+            "q1": -2.86,
+            "q3": 1.82,
+            "mean": -0.88,
+            "hit_rate": 0.444,
             "ci95": null
           }
         },
@@ -3999,14 +3745,14 @@
       "regime": "risk_on",
       "windows": {
         "T+5": {
-          "n": 0,
+          "n": 26,
           "stats": {
-            "n": 0,
-            "median": null,
-            "q1": null,
-            "q3": null,
-            "mean": null,
-            "hit_rate": null,
+            "n": 26,
+            "median": -1.3,
+            "q1": -3.84,
+            "q3": 1.12,
+            "mean": -1.24,
+            "hit_rate": 0.346,
             "ci95": null
           }
         },
@@ -4207,11 +3953,226 @@
           }
         }
       }
+    },
+    {
+      "date": "2026-12-14-pm",
+      "passed_count": 0,
+      "regime": "risk_on",
+      "windows": {
+        "T+5": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+10": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+20": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-15-pm",
+      "passed_count": 0,
+      "regime": "risk_on",
+      "windows": {
+        "T+5": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+10": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+20": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-16-pm",
+      "passed_count": 0,
+      "regime": "risk_on",
+      "windows": {
+        "T+5": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+10": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+20": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-17-pm",
+      "passed_count": 0,
+      "regime": "risk_on",
+      "windows": {
+        "T+5": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+10": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+20": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-18-pm",
+      "passed_count": 34,
+      "regime": "risk_on",
+      "windows": {
+        "T+5": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+10": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        },
+        "T+20": {
+          "n": 0,
+          "stats": {
+            "n": 0,
+            "median": null,
+            "q1": null,
+            "q3": null,
+            "mean": null,
+            "hit_rate": null,
+            "ci95": null
+          }
+        }
+      }
     }
   ],
   "meta": {
     "snapshots_used": 65,
-    "total_passed": 2369,
+    "total_passed": 2088,
     "windows": [
       5,
       10,
@@ -4242,9 +4203,9 @@
       "<53"
     ],
     "trackable_count": {
-      "T+5": 2343,
-      "T+10": 2266,
-      "T+20": 2073
+      "T+5": 2054,
+      "T+10": 2028,
+      "T+20": 1826
     },
     "untrackable_count": {
       "T+5": 0,
@@ -4252,11 +4213,11 @@
       "T+20": 0
     },
     "window_not_closed_count": {
-      "T+5": 26,
-      "T+10": 103,
-      "T+20": 296
+      "T+5": 34,
+      "T+10": 60,
+      "T+20": 262
     }
   },
   "per_name_file": "performance-per-name.json",
-  "per_name_count": 2369
+  "per_name_count": 2088
 }
