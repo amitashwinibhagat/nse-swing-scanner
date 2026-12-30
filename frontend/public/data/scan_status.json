@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-29T10:35:22.600009+00:00",
-  "triggered_at": "2026-12-29T10:35:23.136272+00:00",
-  "commit_sha": "a0ec35cb61acade08e6981e9389ff51ab3963c54",
-  "run_id": "52501540680",
+  "generated_at": "2026-12-30T03:34:10.055632+00:00",
+  "triggered_at": "2026-12-30T03:34:10.362399+00:00",
+  "commit_sha": "98b2acb52fb9062faf18e564094171de8f383b4e",
+  "run_id": "52671571087",
   "trigger": "repository_dispatch",
-  "scheduled_window_utc": "10:30",
+  "scheduled_window_utc": "03:30",
   "scheduled_cron": "30 3 * * 1-5, 30 10 * * 1-5",
-  "scheduled_window_at_utc": "2026-12-29T10:30:00+00:00",
-  "next_expected_utc": "2026-12-30T03:30:00+00:00",
-  "drift_minutes": 5,
+  "scheduled_window_at_utc": "2026-12-30T03:30:00+00:00",
+  "next_expected_utc": "2026-12-30T10:30:00+00:00",
+  "drift_minutes": 4,
   "stale_after_minutes": 90,
   "schedule_source": "external-scheduler",
   "source_health": {
     "critical_source_failed": false,
     "degraded_gates": []
   },
-  "gate_pass_count": 43,
+  "gate_pass_count": 42,
   "universe_size": 500
 }
