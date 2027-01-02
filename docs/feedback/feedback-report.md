@@ -1,75 +1,75 @@
 # Feedback loop report
 
-_Generated 2026-12-26 from 1868 closed rows (of 2074). IN-SAMPLE — read with the promotion checklist, not instead of it._
+_Generated 2027-01-02 from 1667 closed rows (of 1930). IN-SAMPLE — read with the promotion checklist, not instead of it._
 
 ## Sub-score rank IC — T+5
 
 | Sub-score | IC | 95% CI | n | usable |
 |---|---|---|---|---|
-| conviction_holding | -0.034 | [-0.085, 0.014] | 1755 | yes |
-| drawdown_sweetspot | 0.012 | [-0.03, 0.054] | 1868 | yes |
-| oversold_positioning | -0.043 | [-0.087, -0.0] | 1868 | yes |
-| quality_composite | -0.017 | [-0.069, 0.028] | 1868 | yes |
-| valuation_compression | -0.029 | [-0.079, 0.024] | 1595 | yes |
-| volume_capitulation | 0.057 | [0.006, 0.099] | 1868 | yes |
+| conviction_holding | -0.054 | [-0.097, -0.007] | 1667 | yes |
+| drawdown_sweetspot | 0.009 | [-0.039, 0.059] | 1667 | yes |
+| oversold_positioning | -0.043 | [-0.088, 0.002] | 1667 | yes |
+| quality_composite | -0.015 | [-0.057, 0.031] | 1667 | yes |
+| valuation_compression | -0.057 | [-0.113, -0.005] | 1394 | yes |
+| volume_capitulation | 0.053 | [0.006, 0.097] | 1667 | yes |
 
 ## Sub-score rank IC — T+10
 
 | Sub-score | IC | 95% CI | n | usable |
 |---|---|---|---|---|
-| conviction_holding | 0.006 | [-0.034, 0.055] | 1755 | yes |
-| drawdown_sweetspot | 0.009 | [-0.035, 0.052] | 1868 | yes |
-| oversold_positioning | -0.046 | [-0.091, -0.001] | 1868 | yes |
-| quality_composite | -0.031 | [-0.078, 0.016] | 1868 | yes |
-| valuation_compression | -0.012 | [-0.071, 0.039] | 1595 | yes |
-| volume_capitulation | 0.117 | [0.065, 0.157] | 1868 | yes |
+| conviction_holding | -0.003 | [-0.06, 0.051] | 1497 | yes |
+| drawdown_sweetspot | 0.014 | [-0.03, 0.065] | 1497 | yes |
+| oversold_positioning | -0.066 | [-0.122, -0.016] | 1497 | yes |
+| quality_composite | -0.028 | [-0.074, 0.022] | 1497 | yes |
+| valuation_compression | -0.037 | [-0.094, 0.022] | 1257 | yes |
+| volume_capitulation | 0.146 | [0.096, 0.194] | 1497 | yes |
 
 ## Sub-score rank IC — T+20
 
 | Sub-score | IC | 95% CI | n | usable |
 |---|---|---|---|---|
-| conviction_holding | -0.022 | [-0.066, 0.026] | 1630 | yes |
-| drawdown_sweetspot | 0.03 | [-0.014, 0.076] | 1743 | yes |
-| oversold_positioning | -0.022 | [-0.072, 0.025] | 1743 | yes |
-| quality_composite | 0.006 | [-0.043, 0.058] | 1743 | yes |
-| valuation_compression | -0.065 | [-0.112, -0.014] | 1554 | yes |
-| volume_capitulation | 0.11 | [0.06, 0.153] | 1743 | yes |
+| conviction_holding | -0.039 | [-0.09, 0.018] | 1453 | yes |
+| drawdown_sweetspot | -0.007 | [-0.055, 0.046] | 1453 | yes |
+| oversold_positioning | -0.042 | [-0.093, 0.005] | 1453 | yes |
+| quality_composite | -0.022 | [-0.073, 0.031] | 1453 | yes |
+| valuation_compression | -0.097 | [-0.157, -0.047] | 1257 | yes |
+| volume_capitulation | 0.116 | [0.055, 0.164] | 1453 | yes |
 
 ## Cross-sectional rank IC (per-snapshot mean)
 
 | Sub-score | T+5 mean (t, dates) | T+10 mean (t, dates) | T+20 mean (t, dates) |
 |---|---|---|---|
-| conviction_holding | -0.015 (t=-0.4, d=36) | -0.047 (t=-1.4, d=36) | -0.098 (t=-2.4, d=29) |
-| drawdown_sweetspot | -0.068 (t=-1.9, d=42) | -0.062 (t=-1.8, d=42) | -0.053 (t=-1.6, d=35) |
-| oversold_positioning | -0.105 (t=-2.5, d=42) | -0.066 (t=-1.7, d=42) | -0.056 (t=-1.9, d=35) |
-| quality_composite | -0.001 (t=-0.0, d=42) | -0.003 (t=-0.1, d=42) | +0.016 (t=+0.5, d=35) |
-| valuation_compression | -0.104 (t=-3.2, d=32) | -0.145 (t=-3.3, d=32) | -0.166 (t=-3.4, d=30) |
-| volume_capitulation | +0.091 (t=+3.0, d=42) | +0.119 (t=+3.5, d=42) | +0.069 (t=+2.1, d=35) |
+| conviction_holding | -0.045 (t=-1.2, d=38) | -0.057 (t=-1.6, d=33) | -0.155 (t=-3.6, d=31) |
+| drawdown_sweetspot | -0.075 (t=-2.0, d=42) | -0.067 (t=-1.8, d=37) | -0.118 (t=-3.6, d=35) |
+| oversold_positioning | -0.102 (t=-2.4, d=42) | -0.076 (t=-1.8, d=37) | -0.043 (t=-1.4, d=35) |
+| quality_composite | +0.003 (t=+0.1, d=42) | +0.004 (t=+0.1, d=37) | -0.008 (t=-0.2, d=35) |
+| valuation_compression | -0.158 (t=-4.5, d=32) | -0.184 (t=-3.9, d=27) | -0.231 (t=-4.2, d=27) |
+| volume_capitulation | +0.081 (t=+2.6, d=42) | +0.133 (t=+3.5, d=37) | +0.097 (t=+2.6, d=35) |
 
 ## Regime-split rank IC (T+10)
 
 | Sub-score | neutral IC (n) | risk_off IC (n) |
 |---|---|---|
-| conviction_holding | None (0) | 0.038 (1405) |
-| drawdown_sweetspot | None (0) | 0.032 (1518) |
-| oversold_positioning | None (0) | -0.009 (1518) |
-| quality_composite | None (0) | 0.001 (1518) |
-| valuation_compression | None (0) | 0.005 (1359) |
-| volume_capitulation | None (0) | 0.117 (1518) |
+| conviction_holding | None (0) | 0.027 (1147) |
+| drawdown_sweetspot | None (0) | 0.047 (1147) |
+| oversold_positioning | None (0) | -0.027 (1147) |
+| quality_composite | None (0) | 0.019 (1147) |
+| valuation_compression | None (0) | -0.024 (1021) |
+| volume_capitulation | None (0) | 0.157 (1147) |
 
 ## Confirmation A/B
 
 | Window | Confirmed mean (n) | Anticipatory mean (n) |
 |---|---|---|
-| T+5 | -1.58 (227) | -0.69 (1641) |
-| T+10 | -2.29 (227) | -2.21 (1641) |
-| T+20 | -4.54 (215) | -5.24 (1528) |
+| T+5 | -1.8 (210) | -0.72 (1457) |
+| T+10 | -2.7 (200) | -2.38 (1297) |
+| T+20 | -4.84 (196) | -4.74 (1257) |
 
 ## Shadow re-scoring (in-sample)
 
-- Top-band lift vs baseline at T+5: ic_proportional: +0.85pp
-- Top-band lift vs baseline at T+10: ic_proportional: +1.21pp
-- Top-band lift vs baseline at T+20: ic_proportional: +0.88pp
+- Top-band lift vs baseline at T+5: ic_proportional: +1.06pp
+- Top-band lift vs baseline at T+10: ic_proportional: +1.49pp
+- Top-band lift vs baseline at T+20: ic_proportional: +0.95pp
 
 Full band tables live in `feedback-latest.json` (`shadow.windows`).
 
